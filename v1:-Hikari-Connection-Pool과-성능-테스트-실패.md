@@ -14,15 +14,15 @@
 
 2. 모니터링 툴 grafana를 이용하여, 정보 수집
 
-<img width="819" height="389" alt="image" src="https://github.com/user-attachments/assets/742473ce-f0e2-4bb6-931b-608a7014aa97" />
+<img width="652" height="385" alt="image" src="https://github.com/user-attachments/assets/15eb46c4-8d19-4872-9393-29555a8f499b" />
 
-<img width="817" height="385" alt="image" src="https://github.com/user-attachments/assets/8198b35c-42b7-456f-878d-baa8d8d38da7" />
+<Min 10 Max 200의 톰캣 쓰레드 풀 쓰레드 200개 모두 사용>
 
-3. 04:09:15 ~ 04:10:30 동시 처리 약 60개 수준의 요청이 있었지만, DB 커넥션은 10개 뿐.
+<img width="682" height="381" alt="image" src="https://github.com/user-attachments/assets/9d38a10e-dc63-4ba8-be3a-48653e3c2148" />
 
-4. 약 50개 가량의 PENDING 커넥션 발생
+<10개의 커넥션을 넘어 180~190개의 요청이 DB 커넥션을 획득하기 위해 PENDING>
 
-즉, "DB 자원의 문제로 에러율이 44퍼센트까지 치솟는 상황이 발생하였다."고 가정하였습니다.
+3." DB 커넥션의 부족으로 인한 병목이 발생하였다!" 가정하였습니다.
 
 # 문제 분석1 : Hikari CP 개념 이해
 
@@ -56,11 +56,19 @@
 
 이 될 수 있기 때문에, 먼저 Slow Query를 분석 해 보았습니다.
 
-### 1. slow query 확인
+### slow query 확인 및 구간 별 트랜잭션 점유 시간 확인
 
 <img width="546" height="107" alt="image" src="https://github.com/user-attachments/assets/3b0eb8b8-4f21-4359-81e8-00de4dfac19e" />
 
 0.4초 이상의 슬로우 쿼리는 발견되지 않았습니다.
 
-### 2. 
+<img width="809" height="498" alt="image" src="https://github.com/user-attachments/assets/2b857bb0-21d2-456a-91e2-7be4244bc7fa" />
+
+2번의 트랜잭션 또한 평균적으로 적은 시간을 소요함을 확인하였습니다.
+
+그렇다면, 2번째 원인인 근본적으로 Connection 수가 부족하다고 가정하였습니다.
+
+# 문제 해결 : Hikaricp Connection Pool 튜닝
+
+
 
