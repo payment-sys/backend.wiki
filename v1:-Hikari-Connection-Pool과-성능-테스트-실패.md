@@ -6,69 +6,35 @@
 
 <img width="99" height="101" alt="image" src="https://github.com/user-attachments/assets/d1dcac50-8c59-4397-b4d0-d1d6df7c5833" />
 
-총 1000개의 데이터 중 에러율 44퍼센트로 특정 요청 수 이상이 될 시 모든 요청에서 예외가 발생하였습니다.
+총 1000개의 요청 중 에러율 30퍼센트로 특정 구간에서 예외가 폭등하였습니다.
 
-# 문제 인식
+# 이상 징후 발견
 
-1. 에러율 44% 발생
+우선, 메트릭 수집과 테스트 결과를 통해 이상 징후를 발견하였습니다.
 
-2. 모니터링 툴 grafana를 이용하여, 정보 수집
+### 이상 징후 발견1 : 비 상식적인 에러율
 
-<img width="652" height="385" alt="image" src="https://github.com/user-attachments/assets/15eb46c4-8d19-4872-9393-29555a8f499b" />
+20 RPS의 요청을 진행하며, 에러율이 비상식적으로 상승하였습니다.
 
-<Min 10 Max 200의 톰캣 쓰레드 풀 쓰레드 200개 모두 사용>
+### 이상 징후 발견2 : Latency 급증
 
-<img width="682" height="381" alt="image" src="https://github.com/user-attachments/assets/9d38a10e-dc63-4ba8-be3a-48653e3c2148" />
+<img width="437" height="322" alt="image" src="https://github.com/user-attachments/assets/9de16b88-ffc7-4a6f-81b6-1675ab3d9065" />
 
-<10개의 커넥션을 넘어 180~190개의 요청이 DB 커넥션을 획득하기 위해 PENDING>
+해당 API에서 p95와 p99가 22~23초까지 치솟았습니다.
 
-3." DB 커넥션의 부족으로 인한 병목이 발생하였다!" 가정하였습니다.
+또한, 평균 latency도 동시에 높은 것으로 보아 대부분의 요청이 평균적으로 느렸음을 볼 수 있었습니다.
 
-# 문제 분석1 : Hikari CP 개념 이해
+# 영향 범위 확인
 
-### Hikari Connection Pool
+한 개의 API에 대한 테스트였기 때문에, 병목 지점 확인 보다는 자원 지표를 활용하여 확인하였습니다.
 
-어플리케이션에서 DB 접근 시 아래와 같은 절차를 따릅니다.
+### 영향 범위 확인1 : Hikaricp 커넥션 PENDING 수 증가
 
-<img width="389" height="299" alt="image" src="https://github.com/user-attachments/assets/9da25fb5-ea75-48f8-bc36-818126fbcf21" />
+<img width="444" height="292" alt="image" src="https://github.com/user-attachments/assets/520884ad-70cb-49d0-8087-f38c3e5471a4" />
 
-만일, Hikari CP에 커넥션이 없다면, 쓰레드 블록 후 기다립니다.
+<img width="439" height="249" alt="image" src="https://github.com/user-attachments/assets/6bc4ff23-6167-4799-9a19-6b782811265b" />
 
-그 기다리는 쓰레드를 PENDING Connection이라고 부를 수 있습니다.
-
-해당 쓰레드는 timeout을 설정해줄 수 있습니다.
-
-### Hikari 병목 발생 원인 두가지
-
-1. 커넥션 점유 시간이 길다.
-
-2. 커넥션이 근본적으로 부족하다.
-
-# 문제 분석2 : 문제 확인
-
-<img width="652" height="362" alt="image" src="https://github.com/user-attachments/assets/faa7340d-5227-43d0-980d-cd6ffe31b523" />
-
-평균적으로 1초의 커넥션 점유 시간과 2초의 최대 커넥션 점유 시간을 확인할 수 있었습니다.
-
-즉, 긴 커넥션 점유 시간으로 커넥션이 부족하다고 가정하였습니다.
-
-> 커넥션 점유 시간 = (쿼리 수행 시간) + (그 외 커넥션 점유 시간)
-
-이 될 수 있기 때문에, 먼저 Slow Query를 분석 해 보았습니다.
-
-### slow query 확인 및 구간 별 트랜잭션 점유 시간 확인
-
-<img width="546" height="107" alt="image" src="https://github.com/user-attachments/assets/3b0eb8b8-4f21-4359-81e8-00de4dfac19e" />
-
-0.4초 이상의 슬로우 쿼리는 발견되지 않았습니다.
-
-<img width="809" height="498" alt="image" src="https://github.com/user-attachments/assets/2b857bb0-21d2-456a-91e2-7be4244bc7fa" />
-
-2번의 트랜잭션 또한 평균적으로 적은 시간을 소요함을 확인하였습니다.
-
-그렇다면, 2번째 원인인 근본적으로 Connection 수가 부족하다고 가정하였습니다.
-
-# 문제 해결 : Hikaricp Connection Pool 튜닝
+10개의 MAX 커넥션을 가진 HikariCP에서 190개 가량의 PENDING 커넥션이 발생하였고, acquire 시간이 15초 이상 증가함을 보아, DB 커넥션 풀이 빠르게 고갈되었고, 요청 쓰레드들이 커넥션 획득 단계에서 장기간 대기한 것으로 추정되었습니다.
 
 
 
