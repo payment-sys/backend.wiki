@@ -39,8 +39,7 @@
 ```
 1. 총 300개 이상의 커넥션
 2. min: 10 max: 200 queue: 100으로 쓰레드가 200개까지 만들어짐
-3. 3XX - 200 >= 100 이기 때문에, 더 이상 작업 요청을 저장하지 못하고, 
-=> 3가지 응답(포화 시)
+3. 3XX - 200 >= 100 이기 때문에, 더 이상 작업 요청을 저장하지 못함
 ```
 > 즉, 높은 Latency와 낮은 Throughput으로 응답이 매우 길게 지연됐음을 알 수 있었습니다.
 
@@ -48,17 +47,37 @@
 
 <img width="1000" height="180" alt="image" src="https://github.com/user-attachments/assets/edb8d0f7-3945-453b-95df-56d3f9d8a927" />
 
-
 ```
-1. 
+1. 자원은 딱히 병목이 될만한 지점이 보이지 않음
 ```
+> 서버 자원은 병목이 될만한 지점이 보이지 않았습니다.
 
 ### HikariCP
 
 <img width="920" height="243" alt="image" src="https://github.com/user-attachments/assets/8e5099ff-dd80-47c2-9dde-6530345c0c5d" />
 
+```
+1. Hikaricp 커넥션 습득 평균 시간이 16초에 육박
+2. 평균 풀 점유 시간이 1.xx초 대 최대 2
+3. 따라, 200 가까운 PENDING 상태의 커넥션
+```
+> 즉, 커넥션 점유 시간 1~2초대로, 요청이 200개 가량 쌓여, 16초 가량의 평균 대기 시간을 만들어 냄을 알 수 있었습니다. 
 
+# 로그 확인
 
+로그는 방대합니다. 때문에, 메트릭을 통한 대략적인 범위를 분석 후 로그를 분석 해보았습니다.
 
+### Hikaricp Connection 점유 실패 로그
 
+<img width="1602" height="34" alt="image" src="https://github.com/user-attachments/assets/09408d64-e7b8-4ba4-bb9b-e59ed87a9d7b" />
 
+```
+1. 특정 요청이 Connection을 얻지 못해 timeout
+```
+> 메트릭으로 본 aquire 시간과 200개 가량의 PENDING 상태의 커넥션의 결과임을 알 수 있었습니다.
+
+# 가정
+
+위에서 살펴본 이상 징후와 범위들은 아래와 같이 정리될 수 있습니다.
+
+1. Hikaricp 커넥션 점유가 늦어졌기 때문에, 
