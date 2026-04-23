@@ -26,15 +26,39 @@
 
 # 영향 범위 확인
 
-한 개의 API에 대한 테스트였기 때문에, 병목 지점 확인 보다는 자원 지표를 활용하여 확인하였습니다.
+<img width="565" height="146" alt="image" src="https://github.com/user-attachments/assets/13ec5097-fea9-4f3d-bea0-0eca0b327923" />
 
-### 영향 범위 확인1 : Hikaricp 커넥션 PENDING 수 증가
+> 요청의 처리 순서는 위의 사진과 같습니다. 때문에, 앞 단부터 차례로 메트릭을 관측했습니다.
 
-<img width="444" height="292" alt="image" src="https://github.com/user-attachments/assets/520884ad-70cb-49d0-8087-f38c3e5471a4" />
+### Tomcat
 
-<img width="439" height="249" alt="image" src="https://github.com/user-attachments/assets/6bc4ff23-6167-4799-9a19-6b782811265b" />
+<img width="300" height="180" alt="image" src="https://github.com/user-attachments/assets/63cc531f-e6fb-4be2-b454-a46d1bf6a592" />
 
-10개의 MAX 커넥션을 가진 HikariCP에서 190개 가량의 PENDING 커넥션이 발생하였고, acquire 시간이 15초 이상 증가함을 보아, DB 커넥션 풀이 빠르게 고갈되었고, 요청 쓰레드들이 커넥션 획득 단계에서 장기간 대기한 것으로 추정되었습니다.
+<img width="300" height="180" alt="image" src="https://github.com/user-attachments/assets/2a66e7e9-6519-4136-b885-1b52966b4a8a" />
+
+```
+1. 총 300개 이상의 커넥션
+2. min: 10 max: 200 queue: 100으로 쓰레드가 200개까지 만들어짐
+3. 3XX - 200 >= 100 이기 때문에, 더 이상 작업 요청을 저장하지 못하고, 
+=> 3가지 응답(포화 시)
+```
+> 즉, 높은 Latency와 낮은 Throughput으로 응답이 매우 길게 지연됐음을 알 수 있었습니다.
+
+### JVM + CPU
+
+<img width="1000" height="180" alt="image" src="https://github.com/user-attachments/assets/edb8d0f7-3945-453b-95df-56d3f9d8a927" />
+
+
+```
+1. 
+```
+
+### HikariCP
+
+<img width="920" height="243" alt="image" src="https://github.com/user-attachments/assets/8e5099ff-dd80-47c2-9dde-6530345c0c5d" />
+
+
+
 
 
 
