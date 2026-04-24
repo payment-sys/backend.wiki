@@ -67,17 +67,37 @@
 
 로그는 방대합니다. 때문에, 메트릭을 통한 대략적인 범위를 분석 후 로그를 분석 해보았습니다.
 
-### Hikaricp Connection 점유 실패 로그
+### Hikaricp Connection 점유 실패 로그와 Reject Socket 로그
 
 <img width="1602" height="34" alt="image" src="https://github.com/user-attachments/assets/09408d64-e7b8-4ba4-bb9b-e59ed87a9d7b" />
 
+<img width="1783" height="171" alt="image" src="https://github.com/user-attachments/assets/15ea4d9a-71a3-487a-a14d-dda45b444ee6" />
+
 ```
-1. 특정 요청이 Connection을 얻지 못해 timeout
+1. 특정 요청이 Hikaricp Connection을 얻지 못해 timeout
+
+2. 특정 요청이 톰캣 작업 대기 큐에 대기하지 못해 reject
 ```
 > 메트릭으로 본 aquire 시간과 200개 가량의 PENDING 상태의 커넥션의 결과임을 알 수 있었습니다.
 
-# 가정
+# 원인 분석과 범위 제한
 
-위에서 살펴본 이상 징후와 범위들은 아래와 같이 정리될 수 있습니다.
+위에서 살펴본 이상 징후와 범위들은 아래와 같이 정리될 수 있었습니다.
 
-1. Hikaricp 커넥션 점유가 늦어졌기 때문에, 
+1. `Hikaricp 커넥션 점유 시간이 길었기` 때문에, `PENDING 커넥션이 쌓였`다.
+2. `PENDING 커넥션이 쌓였기` 때문에, `acquire 시간이 길어`졌다.
+3. `acquire 시간이 길어졌기` 때문에, 톰캣 `워커 쓰레드는 늦게 반환`되었다.
+4. `톰캣 워커 쓰레드가 늦게 반환`됐기 때문에, `작업 대기 큐가 쌓였`다.
+5. `작업 대기 큐 포화`됐기 때문에, `reject 예외`가 났다.
+
+즉, 근본적인 문제는, Hikaricp 커넥션 점유 시간이었습니다.
+
+이러한 이유로 Hikaricp 커넥션 점유 시간을 목적으로 메트릭과 로그를 다시 수집해보았습니다.
+
+# 영향 범위 확인
+
+SpringBoot에서 커넥션과 관련이 있는 흐름은 아래와 같습니다.
+
+<img width="800" height="133" alt="image" src="https://github.com/user-attachments/assets/2d3ef380-eff4-4896-bfe2-ea3fa06ba389" />
+
+###
