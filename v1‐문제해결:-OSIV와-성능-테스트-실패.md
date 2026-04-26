@@ -113,9 +113,11 @@ HikariCP
 
 <img width="600" height="120" alt="image" src="https://github.com/user-attachments/assets/15c3f9e5-e13d-4978-b6cf-54c55b1e6645" />
 
-스프링 부트의 HikariCP는 OPEN-IN-VIEW라는 기능이 있습니다.
+Spring Boot JPA는 기본적으로 OSIV(Open Session In View)를 활성화합니다.
 
-영속성 컨텍스트는 해당 설정 시 하나의 요청에서 계속해서 사용되고 있고, 이로 EM 또한 사용됩니다.
+OSIV는 요청이 끝날 때까지 EntityManager와 영속성 컨텍스트를 열어두는 기능입니다.
+
+HikariCP는 커넥션 풀이고, OSIV 기능 자체는 HikariCP가 아니라 Spring MVC/JPA/Hibernate 영역이다.
 
 또한, `DELAYED_ACQUISITION_AND_HOLD`로 EM이 살아있을 동안 커넥션 또한 점유합니다.
 
