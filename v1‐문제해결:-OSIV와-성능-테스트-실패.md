@@ -119,9 +119,13 @@ OSIV는 요청이 끝날 때까지 EntityManager와 영속성 컨텍스트를 �
 
 HikariCP는 커넥션 풀이고, OSIV 기능 자체는 HikariCP가 아니라 Spring MVC/JPA/Hibernate 영역이다.
 
-또한, `DELAYED_ACQUISITION_AND_HOLD`로 EM이 살아있을 동안 커넥션 또한 점유합니다.
+OSIV가 활성화되면 요청 범위까지 EntityManager와 영속성 컨텍스트가 유지됩니다.
+이 자체가 항상 커넥션 점유를 의미하지는 않습니다.
 
-이로, 커넥션의 점유 시간이 길어지게 됩니다.
+하지만 현재 환경에서는 Hibernate의 커넥션 처리 방식과 요청 범위의 EntityManager 유지가 결합되면서,
+첫 DB 접근 이후 커넥션 반납 시점이 요청 종료 시점까지 지연된 것으로 가정했습니다.
+
+그 결과 외부 API 호출을 트랜잭션 밖으로 분리했음에도, 요청 전체 흐름에서 커넥션 점유 시간이 길어졌습니다.
 
 # 문제 해결
 
