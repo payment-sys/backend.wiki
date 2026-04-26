@@ -148,5 +148,11 @@ pool size 10의 처리 가능량을 순간적으로 초과했다.
 
 때문에, 동기 모델에서 해결 방안은 Hikaricp 커넥션 갯수를 늘리는 수 밖에 없었습니다.
 
+<img width="470" height="180" alt="image" src="https://github.com/user-attachments/assets/8f13cb1d-37ba-4a69-a425-262c3460781d" />
 
+에러율은 0.3%로 완화됐지만,
+
+<img width="619" height="149" alt="image" src="https://github.com/user-attachments/assets/f8c412f3-9de7-4dc9-b078-564face360c8" />
+
+슬로우 쿼리가 증가하였습니다.
 
