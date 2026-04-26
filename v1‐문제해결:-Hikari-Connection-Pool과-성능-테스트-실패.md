@@ -111,48 +111,22 @@ HikariCP
 
 # 영향 범위 확인
 
-SpringBoot에서 커넥션 점유와 관련이 있는 흐름은 아래와 같습니다.
+<img width="600" height="120" alt="image" src="https://github.com/user-attachments/assets/15c3f9e5-e13d-4978-b6cf-54c55b1e6645" />
 
-<img width="800" height="133" alt="image" src="https://github.com/user-attachments/assets/2d3ef380-eff4-4896-bfe2-ea3fa06ba389" />
+스프링 부트의 HikariCP는 OPEN-IN-VIEW라는 기능이 있습니다.
 
-커넥션을 점유함에 있어, 어플리케이션의 추상화 코드 보다는 슬로우 쿼리를 먼저 확인해보았습니다.
+영속성 컨텍스트는 해당 설정 시 하나의 요청에서 계속해서 사용되고 있고, 이로 EM 또한 사용됩니다.
 
-### 슬로우 쿼리 확인
+또한, `DELAYED_ACQUISITION_AND_HOLD`로 EM이 살아있을 동안 커넥션 또한 점유합니다.
 
-슬로우 쿼리의 기준은 각 트랜잭션에 허용된 최대 시간 0.2초로 잡았습니다.
+이로, 커넥션의 점유 시간이 길어지게 됩니다.
 
-<img width="438" height="98" alt="image" src="https://github.com/user-attachments/assets/dcd8dd15-7e03-4c5f-af16-7c33a263bc14" />
+# 문제 해결
 
-슬로우 쿼리는 없었습니다.
+<img width="300" height="180" alt="image" src="https://github.com/user-attachments/assets/e191b650-2bf2-4921-89f3-3e0d23061a89" />
+ 
+<img width="287" height="180" alt="image" src="https://github.com/user-attachments/assets/4b45aa27-9bcb-42fc-a3f4-d1ebc9c99765" />
 
-즉, DB 실행 병목을 뺀 나머지 어플리케이션 커넥션 점유 혹은 네트워크 문제임을 인식했습니다.
+왼쪽은 OSIV ON, 오른쪽은 OSIV OFF 입니다.
 
-# 원인 분석
-
-***외부 api 호출(대기) 직후 커넥션을 획득하려는 쓰레드가 20개 이상이다.***
-
-<img width="82" height="430" alt="image" src="https://github.com/user-attachments/assets/62862cba-920d-49a3-99ae-0a03fefe5d1d" />
-
-로그에서도 균등하지 못한 외부 API 완료 시각을 나타내고 있었습니다.
-
-```
-20 RPS로 요청은 평균적으로 유입되었지만,
-외부 API 응답 시간이 균등하지 않아 외부 API 완료 직후 TX2 진입 요청이 특정 시점에 몰렸다.
-
-이때 신규 요청의 TX1도 동시에 유입되면서 HikariCP 커넥션 획득 경쟁이 발생했고,
-pool size 10의 처리 가능량을 순간적으로 초과했다.
-
-그 결과 HikariCP pending thread가 증가했고, connection acquire time이 급증했다.
-커넥션을 기다리는 동안 Tomcat worker thread도 반환되지 못해 queue가 포화되었다.
-```
-
-때문에, 동기 모델에서 해결 방안은 Hikaricp 커넥션 갯수를 늘리는 수 밖에 없었습니다.
-
-<img width="470" height="180" alt="image" src="https://github.com/user-attachments/assets/8f13cb1d-37ba-4a69-a425-262c3460781d" />
-
-에러율은 0.3%로 완화됐지만,
-
-<img width="619" height="149" alt="image" src="https://github.com/user-attachments/assets/f8c412f3-9de7-4dc9-b078-564face360c8" />
-
-슬로우 쿼리가 증가하였습니다.
-
+에러율 또한 30%->0%로 향상되었습니다.
