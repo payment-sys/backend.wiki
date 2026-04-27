@@ -117,8 +117,6 @@ Spring Boot JPA는 기본적으로 OSIV(Open Session In View)를 활성화합니
 
 OSIV는 요청이 끝날 때까지 EntityManager와 영속성 컨텍스트를 열어두는 기능입니다.
 
-HikariCP는 커넥션 풀이고, OSIV 기능 자체는 HikariCP가 아니라 Spring MVC/JPA/Hibernate 영역이다.
-
 OSIV가 활성화되면 요청 범위까지 EntityManager와 영속성 컨텍스트가 유지됩니다.
 이 자체가 항상 커넥션 점유를 의미하지는 않습니다.
 
