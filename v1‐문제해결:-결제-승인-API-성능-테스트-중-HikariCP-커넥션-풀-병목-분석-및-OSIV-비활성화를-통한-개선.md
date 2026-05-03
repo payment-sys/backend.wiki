@@ -153,9 +153,8 @@ OSIV가 활성화되면 요청 범위까지 EntityManager와 영속성 컨텍스
 
 OSIV는 커넥션 자체가 아니라, EntityManager를 요청 시작 시 생성합니다.
 
-EntityManager는 
+<img width="756" height="15" alt="image" src="https://github.com/user-attachments/assets/84b7ad73-b205-4821-a1d7-6eacc0a6bd43" />
 
-이때, Connection Handling Mode가 일 시 Hibernate의 Session이 닫힐 때까지 커넥션을 유지합니다.
 
 
 
