@@ -123,9 +123,23 @@ OSIV가 활성화되면 요청 범위까지 EntityManager와 영속성 컨텍스
 하지만 현재 환경에서는 Hibernate의 커넥션 처리 방식과 요청 범위의 EntityManager 유지가 결합되면서,
 첫 DB 접근 이후 커넥션 반납 시점이 요청 종료 시점까지 지연된 것으로 가정했습니다.
 
-그 결과 외부 API 호출을 트랜잭션 밖으로 분리했음에도, 요청 전체 흐름에서 커넥션 점유 시간이 길어졌습니다.
+즉, 커넥션 반납으로 영향 범위를 축소하였습니다.
 
-# 문제 해결
+# 로그 확인
+
+### OSIV OFF 요청 시 커넥션 상태 - 로그 확인
+
+<img width="780" height="41" alt="image" src="https://github.com/user-attachments/assets/c41508d8-ad83-4c2b-b10f-3a10aa777b26" />
+
+<img width="1381" height="42" alt="image" src="https://github.com/user-attachments/assets/4a075343-37d3-4c43-9994-a6211d60adc1" />
+
+### OSIV ON 요청 시 커넥션 상태 - 로그 확인
+
+<img width="717" height="31" alt="image" src="https://github.com/user-attachments/assets/2432f381-6bbe-4560-a6b1-352c5727aae0" />
+
+<img width="682" height="40" alt="image" src="https://github.com/user-attachments/assets/54ea8ec6-3941-4fcb-a8bd-f2cb786554ba" />
+
+사진에서 보이는 것과 같이, OSIV ON 시 `validateApprovalReq()`에서 얻어온 커넥션을 요청 끝까지 반환하지 않음을 볼 수 있었습니다.
 
 <img width="300" height="180" alt="image" src="https://github.com/user-attachments/assets/e191b650-2bf2-4921-89f3-3e0d23061a89" />
  
@@ -133,10 +147,21 @@ OSIV가 활성화되면 요청 범위까지 EntityManager와 영속성 컨텍스
 
 왼쪽은 OSIV ON, 오른쪽은 OSIV OFF 입니다.
 
-에러율 또한 30%->0%로 향상되었습니다.
+커넥션을 반환하지 않았기 때문에, 외부 API 호출(1초) 간 커넥션을 점유하게 되었고, 이로 무수히 많은 타임아웃이 발생하게 되었으며, 워커 쓰레드 또한 고갈되었습니다.
+
+# 원인 분석
+
+OSIV는 커넥션 자체가 아니라, EntityManager를 요청 시작 시 생성합니다.
+
+EntityManager는 
+
+이때, Connection Handling Mode가 일 시 Hibernate의 Session이 닫힐 때까지 커넥션을 유지합니다.
+
+
+
+
 
 # 추가
 
 1. OSIV OFF로 인한 문제점과 해결책
 2. 성능 개선 표로 시각
-3. 로그를 통한 OSIV 문제인지 확인(커넥션 얻은 시간, 반환시간, em 삭제시간 등)
