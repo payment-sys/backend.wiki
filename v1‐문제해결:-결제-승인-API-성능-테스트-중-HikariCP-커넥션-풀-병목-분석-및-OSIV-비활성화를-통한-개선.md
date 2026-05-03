@@ -155,12 +155,45 @@ OSIV는 커넥션 자체가 아니라, EntityManager를 요청 시작 시 생성
 
 <img width="756" height="15" alt="image" src="https://github.com/user-attachments/assets/84b7ad73-b205-4821-a1d7-6eacc0a6bd43" />
 
+위처럼 스프링 부트의 Connection-Handling-Mode의 default값은 `delayed_acquisition_and_hold`이었습니다.
 
+Hibernate는 Session 해제 시 커넥션을 풀에 반납하는 설정이었습니다.
 
+EntityManager는 Hibernate라는 구현체를 표준 API로 Session의 Persistence Context 등 ORM 구현체를 사용합니다.
 
+위의 내용을 정리하자면,
 
+```
+1. OSIV로 EntityManager가 요청과 생명 주기가 같다.
+2. 첫 커넥션 획득 로직 시 HikariCP에서 커넥션을 가져온다.
+3. 트랜잭션 범위가 끝나도, EntityManager가 아직 살아있기 때문에, 커넥션을 반환하지 않는다.
+4. 요청 검증 트랜잭션, 외부 API 호출, 호출 결과 저장 트랜잭션 모두 하나의 커넥션을 통해 수행된다.
+5. 1초를 포함한 2개의 트랜잭션을 하나의 커넥션을 통해 수행되기 때문에, 병목의 원인이된다.
+```
 
-# 추가
+이와 같았습니다.  
 
-1. OSIV OFF로 인한 문제점과 해결책
-2. 성능 개선 표로 시각
+# 문제 해결
+
+### 1. Connection Handling Mode 설정
+
+|| 옵션 | 커넥션 획득 시점 | 반환 시점 |
+| -- | -- | -- | -- |
+|1|IMMEDIATE_ACQUISITION_AND_HOLD | Session 열릴 때 | Session 닫힐 때 |
+|2|DELAYED_ACQUISITION_AND_HOLD | SQL 필요할 때 | Session 닫힐 때 |
+|3|DELAYED_ACQUISITION_AND_RELEASE_AFTER_STATEMENT | SQL 필요할 때 | statement 실행 후 |
+|4|DELAYED_ACQUISITION_AND_RELEASE_BEFORE_TRANSACTION_COMPLETION | SQL 필요할 때 | commit/rollback 직전 |
+|5|DELAYED_ACQUISITION_AND_RELEASE_AFTER_TRANSACTION | SQL 필요할 때 | 트랜잭션 완료 후 |
+
+위와 같은 설정 중 JTA에서 사용되는 3, 4번 그리고, 병목의 원인이었던 1,2 번을 제외하고, 5번 `DELAYED_ACQUISITION_AND_RELEASE_AFTER_TRANSACTION`을 사용하면 커넥션 점유를 해당 트랜잭션에서만 할 수 있게 할 수 있었습니다.
+
+### 2. OSIV 끄기
+
+OSIV는 @Transaction 이후에도 지연 로딩을 이용할 수 있게 하기 위해 나온 기능입니다.
+
+현재는 코드 가독성 또는 성능을 위해 @Transaction 내부에서만 영속 책임을 갖기 때문에, 끄는 방법도 있었습니다.
+
+### 결론
+
+결론적으로, OSIV는 현재 필요하지 않는 기능이기 때문에, Session을 @Transaction 메서드 내부에서만 살려두는 방식으로 OSIV 설정을 비활성화 시켜주었습니다.
+
