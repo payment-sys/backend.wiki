@@ -3,3 +3,5 @@
 <a href="https://github.com/payment-sys/backend/wiki/%5Bjava%5D-JVM:-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EA%B5%AC%EC%A1%B0"> 1. JVM의 메모리 구조 </a>
 
 <a href="https://github.com/payment-sys/backend/wiki/JVM-%EC%8B%A4%ED%96%89-%EA%B5%AC%EC%A1%B0"> 2. JVM의 실행 구조 </a>
+
+<a href="https://github.com/payment-sys/backend/wiki/GC%EC%99%80-OOM"> 3. GC와 OOM </a>
