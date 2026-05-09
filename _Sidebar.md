@@ -4,7 +4,7 @@
 
 <h3> OS
 
-
+<a href="https://github.com/payment-sys/backend/wiki/CPU"> 1. CPU </a>
 
 <h3> java
 
