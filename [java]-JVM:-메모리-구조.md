@@ -4,7 +4,7 @@
 
 JVM의 메모리 구조는 아래와 같습니다.
 
-<img width="758" height="722" alt="image" src="https://github.com/user-attachments/assets/e520e47b-b16c-4591-b246-953ddb22e331" />
+<img width="500" height="480" alt="image" src="https://github.com/user-attachments/assets/e520e47b-b16c-4591-b246-953ddb22e331" />
 <출처:https://inpa.tistory.com/entry/JAVA-%E2%98%95-JVM-%EB%82%B4%EB%B6%80-%EA%B5%AC%EC%A1%B0-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%98%81%EC%97%AD-%EC%8B%AC%ED%99%94%ED%8E%B8>
 
 ## 스택
