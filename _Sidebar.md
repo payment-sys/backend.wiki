@@ -10,6 +10,8 @@
 
 <a href="https://github.com/payment-sys/backend/wiki/v1%E2%80%90%EB%AC%B8%EC%A0%9C%ED%95%B4%EA%B2%B0:-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%8B%A4%ED%8C%A8%EC%99%80-%EB%9D%BD-%EA%B2%BD%ED%95%A9"> 4. DB: Unique Index와 낙관락을 통한 성능 개선 </a>
 
+<a href="https://github.com/payment-sys/backend/wiki/v1%E2%80%90%EC%84%B1%EB%8A%A5%EA%B0%9C%EC%84%A0:-%EB%8F%99%EA%B8%B0%EC%8B%9D-%EA%B2%B0%EC%A0%9C-%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%9D%98-%EB%AC%B8%EC%A0%9C%EC%A0%90-With-Thread%E2%80%90Dump%EC%99%80-%EB%B9%84%EB%8F%99%EA%B8%B0-%EB%8F%84%EC%9E%85-%ED%95%84%EC%9A%94%EC%84%B1"> 5. 성능 테스트와 비동기 모델 필요성 </a>
+
 <h1> v2
 
 <h1> CS
