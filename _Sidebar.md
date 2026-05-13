@@ -8,7 +8,7 @@
 
 <a href="https://github.com/payment-sys/backend/wiki/v1%E2%80%90%EB%AC%B8%EC%A0%9C%ED%95%B4%EA%B2%B0:-%EA%B2%B0%EC%A0%9C-%EC%8A%B9%EC%9D%B8-API-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A4%91-HikariCP-%EC%BB%A4%EB%84%A5%EC%85%98-%ED%92%80-%EB%B3%91%EB%AA%A9-%EB%B6%84%EC%84%9D-%EB%B0%8F-OSIV-%EB%B9%84%ED%99%9C%EC%84%B1%ED%99%94%EB%A5%BC-%ED%86%B5%ED%95%9C-%EA%B0%9C%EC%84%A0"> 3. 스프링부트: OSIV, Connection Handler Mode 설정을 통한 성능 개선</a>
 
-<a href="https://github.com/payment-sys/backend/wiki/v1%E2%80%90%EB%AC%B8%EC%A0%9C%ED%95%B4%EA%B2%B0:-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%8B%A4%ED%8C%A8%EC%99%80-%EB%9D%BD-%EA%B2%BD%ED%95%A9"> 4. Unique Index와 낙관락을 통한 성능 개선 </a>
+<a href="https://github.com/payment-sys/backend/wiki/v1%E2%80%90%EB%AC%B8%EC%A0%9C%ED%95%B4%EA%B2%B0:-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%8B%A4%ED%8C%A8%EC%99%80-%EB%9D%BD-%EA%B2%BD%ED%95%A9"> 4. DB: Unique Index와 낙관락을 통한 성능 개선 </a>
 
 <h1> v2
 
