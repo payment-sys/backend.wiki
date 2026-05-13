@@ -2,11 +2,11 @@
 
 <h1> V1
 
-<a href="https://github.com/payment-sys/backend/wiki/v1-%E2%80%90%EA%B5%AC%ED%98%84:-%EB%8F%99%EA%B8%B0%EC%8B%9D-%EA%B2%B0%EC%A0%9C-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%ED%98%84"> 1. 동기식 결제 시스템 구현 </a>
+<a href="https://github.com/payment-sys/backend/wiki/v1-%E2%80%90%EA%B5%AC%ED%98%84:-%EB%8F%99%EA%B8%B0%EC%8B%9D-%EA%B2%B0%EC%A0%9C-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%ED%98%84"> 1. 구현:동기식 결제 시스템 구현 </a>
 
-<a href="https://github.com/payment-sys/backend/wiki/v1%E2%80%90%EA%B4%80%EC%B8%A1%EA%B0%80%EB%8A%A5%EC%84%B1:-%EA%B2%BD%EA%B3%84-%EB%B3%84-%EB%A1%9C%EA%B7%B8-%EC%88%98%EC%A7%91%EC%9D%84-%ED%86%B5%ED%95%9C-%EC%9E%A5%EC%95%A0-%EC%9B%90%EC%9D%B8-%EB%B6%84%EC%84%9D"> 2. 경계별 로그 수집을 통한 관측 </a>
+<a href="https://github.com/payment-sys/backend/wiki/v1%E2%80%90%EA%B4%80%EC%B8%A1%EA%B0%80%EB%8A%A5%EC%84%B1:-%EA%B2%BD%EA%B3%84-%EB%B3%84-%EB%A1%9C%EA%B7%B8-%EC%88%98%EC%A7%91%EC%9D%84-%ED%86%B5%ED%95%9C-%EC%9E%A5%EC%95%A0-%EC%9B%90%EC%9D%B8-%EB%B6%84%EC%84%9D"> 2. 관측가능성:경계별 로그 수집을 통한 관측 </a>
 
-<a href="https://github.com/payment-sys/backend/wiki/v1%E2%80%90%EB%AC%B8%EC%A0%9C%ED%95%B4%EA%B2%B0:-%EA%B2%B0%EC%A0%9C-%EC%8A%B9%EC%9D%B8-API-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A4%91-HikariCP-%EC%BB%A4%EB%84%A5%EC%85%98-%ED%92%80-%EB%B3%91%EB%AA%A9-%EB%B6%84%EC%84%9D-%EB%B0%8F-OSIV-%EB%B9%84%ED%99%9C%EC%84%B1%ED%99%94%EB%A5%BC-%ED%86%B5%ED%95%9C-%EA%B0%9C%EC%84%A0"> 성능 테스트와 OSIV, Hikari Connection Handler Mode </a>
+<a href="https://github.com/payment-sys/backend/wiki/v1%E2%80%90%EB%AC%B8%EC%A0%9C%ED%95%B4%EA%B2%B0:-%EA%B2%B0%EC%A0%9C-%EC%8A%B9%EC%9D%B8-API-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A4%91-HikariCP-%EC%BB%A4%EB%84%A5%EC%85%98-%ED%92%80-%EB%B3%91%EB%AA%A9-%EB%B6%84%EC%84%9D-%EB%B0%8F-OSIV-%EB%B9%84%ED%99%9C%EC%84%B1%ED%99%94%EB%A5%BC-%ED%86%B5%ED%95%9C-%EA%B0%9C%EC%84%A0"> 3. SpringBoot:성능 테스트와 OSIV, Hikari Connection Handler Mode </a>
 
 <h1> v2
 
