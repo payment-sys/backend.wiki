@@ -28,6 +28,18 @@ CPU 사용량이 높아지긴 하였으나, CPU 자체가 1차 병목이라고 �
 
 API 로그에서는 톰캣 Queue가 가득 차, 예외를 반환하는 상황이었습니다.
 
+### Thread-Dump 확인
+
+정확한 병목 지점 확인을 위해 쓰레드 덤프를 확인해보았습니다.
+
+<img width="596" height="393" alt="image" src="https://github.com/user-attachments/assets/86f1ca61-7833-42f1-80ce-15579cffe474" />
+
+`http-nio-8080-exec` 즉, 톰캣의 Worker Thread 200개 중 182개의 쓰레드가 WAITING 중이었습니다.
+
+<img width="492" height="216" alt="image" src="https://github.com/user-attachments/assets/1f147a74-b426-4a2a-bf79-ec8ed887e9df" />
+
+이 182개의 WAITING은 Thread-Dump로 봤을 때, `call()` 즉, 외부 API 호출(1초)에서 대기중이었습니다.
+
 # 분석
 
 ```
