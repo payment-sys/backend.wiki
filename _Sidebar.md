@@ -14,6 +14,8 @@
 
 <h1> v2
 
+<a href="https://github.com/payment-sys/backend/wiki/V2%E2%80%90%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98:-%EB%B9%84%EB%8F%99%EA%B8%B0-%EB%AA%A8%EB%8D%B8-%EC%84%A4%EA%B3%84"> 1. 아키텍처: 비동기 결제 시스템 설계 </a>
+
 <h1> CS
 
 <h3> OS
