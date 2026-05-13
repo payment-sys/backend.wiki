@@ -63,16 +63,20 @@ watch -n 1 'grep -E "MemAvailable|AnonPages|Cached|SwapTotal|SwapFree|Dirty|Writ
    - cache 회수
 
 # Page Fault
-   - Minor Page Fault
-   - Major Page Fault
-   - major fault가 느린 이유
 
-# Memory Reclaim
-   - kswapd
-   - pgscan
-   - pgsteal
-   - direct reclaim
-   - allocstall
+Page Fault란 Page를 Page Table에서 찾을 수 없을 때, Page를 Table에 올리는 작업이다.
+
+이는 Page를 메모리에 일부씩만 올려놓고 사용하기에 필요하다.
+
+```
+1. 아직 메모리에 올리지 않은 페이지 접근
+2. mmap을 통해 메모리에 올라온 파일의 일부를 Page Table에 올림
+3. fork된 2개의 프로세스 중 하나의 프로세스가 쓰기를 하면, 복사본을 만듦
+4. Swap-In을 통해, 디스크로 밀려났던 데이터를 다시 메모리로
+```
+
+- Minor Page Fault: 디스크 I/O 없이 발생하는 Page Fault로 큰 병목이 아님
+- Major Page Fault: 디스크 I/O가 필요한 Page Fault로 큰 병목이 될 수 있음
 
 # Swap
    - swap in/out
