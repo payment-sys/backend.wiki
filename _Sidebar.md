@@ -16,7 +16,7 @@
 
 <h1> v2
 
-<a href="https://github.com/payment-sys/backend/wiki/V2%E2%80%90%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98:-%EB%B9%84%EB%8F%99%EA%B8%B0-%EB%AA%A8%EB%8D%B8-%EC%84%A4%EA%B3%84"> 1. 아키텍처: 비동기 결제 시스템 설계 </a>
+<a href="https://github.com/payment-sys/backend/wiki/V2%E2%80%90%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98:-%EA%B0%80%EC%83%81-%EC%93%B0%EB%A0%88%EB%93%9C-%EB%8F%84%EC%9E%85"> 1. 아키텍처: 가상 쓰레드 도입, HikariCP 병목 </a>
 
 <h1> CS
 
