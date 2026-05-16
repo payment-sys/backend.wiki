@@ -125,4 +125,3 @@ JVM이 실행할때, 인터프리터, JIT 컴파일러 방식 2가지로 실행�
 Heap 밖에서 사용하는 메모리입니다.
 
 ## Other Native Memory
-
