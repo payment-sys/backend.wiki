@@ -18,7 +18,7 @@
 
 <a href="https://github.com/payment-sys/backend/wiki/V2%E2%80%90%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98:-%EA%B0%80%EC%83%81-%EC%93%B0%EB%A0%88%EB%93%9C-%EB%8F%84%EC%9E%85%EA%B3%BC-%EB%B3%91%EB%AA%A9-%EC%9D%B4%EB%8F%99"> 1. 아키텍처: 가상 쓰레드 도입, HikariCP 병목 </a>
 
-<a href="https://github.com/payment-sys/backend/wiki/V2%E2%80%90%EA%B4%80%EC%B8%A1-%EA%B0%80%EB%8A%A5%EC%84%B1:-%EC%B2%B4%EA%B3%84%EC%A0%81%EC%9D%B8-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EA%B4%80%EC%B8%A1"> 2. 관측가능성: 서버 내 경계 별 체계적인 모니터링 시스템 구축 </a>
+<a href="https://github.com/payment-sys/backend/wiki/V2%E2%80%90%EA%B4%80%EC%B8%A1-%EA%B0%80%EB%8A%A5%EC%84%B1:-%EC%B2%B4%EA%B3%84%EC%A0%81%EC%9D%B8-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EA%B4%80%EC%B8%A1"> 2. 관측가능성: 관측 가능성 문서화1(전체적인 틀) </a>
 
 <a href="https://github.com/payment-sys/backend/wiki/V2%E2%80%90%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98:-%EC%8B%9C%EA%B0%84%E2%80%90%EA%B3%B5%EA%B0%84-%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%93%9C-%EC%98%A4%ED%94%84%EC%99%80-%EA%B5%AC%EC%A1%B0-%EB%B6%84%EC%84%9D%EC%9D%84-%ED%86%B5%ED%95%9C-%EA%B0%9C%EC%84%A0-%ED%95%84%EC%9A%94%EC%84%B1"> 3. 아키텍처: 시간-공간 트레이드 오프와 비동기 모델 도입 필요성 </a>
 
