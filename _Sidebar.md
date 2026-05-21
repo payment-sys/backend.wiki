@@ -30,6 +30,8 @@
 
 <a href="https://github.com/payment-sys/backend/wiki/CPU"> 1. CPU </a>
 
+<a href="https://github.com/payment-sys/backend/wiki/%EC%9D%B8%ED%84%B0%EB%9F%BD%ED%8A%B8,-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%BD%9C,-%EC%98%88%EC%99%B8"> 2. 인터럽트/시스템 콜 </a>
+
 <h3> java
 
 <a href="https://github.com/payment-sys/backend/wiki/%5Bjava%5D-JVM:-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EA%B5%AC%EC%A1%B0"> 1. JVM의 메모리 구조 </a>
