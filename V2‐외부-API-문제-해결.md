@@ -1,3 +1,60 @@
 # 문제 발생
 
-160RPS의 테스트 도중 에러율이 폭증하는 상황 발생
+160RPS의 테스트 도중 에러율이 폭증하는 상황 발생하였습니다.
+
+# 이상 현상 확인
+
+<img width="1620" height="524" alt="{6A6629C7-ACF4-4776-8302-16DA97D7AD16}" src="https://github.com/user-attachments/assets/3fc948f3-90bc-4196-97af-d939c726558c" />
+
+160RPS 가량의 요청량이 들어오자, CPU 사용량이 증가하였습니다. 또한, CPU보다 수행해야할 작업량이 많았기 떄문에, Run Queue의 압박이 있었고, 이는 Latency의 증가로 이어질 수 있는 가능성이 있었습니다. 
+
+<img width="1620" height="467" alt="{286CEC95-A4CE-4A64-9F5F-DF4FB464D29C}" src="https://github.com/user-attachments/assets/cb4d2ada-4c8c-4abb-9ae9-558e2c1119c3" />
+
+page swap이 증가하긴 했으나, CPU의 Procs Blocked가 거의 0이었기 때문에, 이로 인해 성능에 영향을 그리 크게 주지는 않았을 것이라 예상했습니다.
+
+<img width="1618" height="627" alt="{04B71844-7012-4701-AA6D-B3BF7FCB6285}" src="https://github.com/user-attachments/assets/d3741de9-5f02-4a3f-a1a6-e11452bdaf55" />
+
+JVM에서는 상황이 많이 달랐습니다. 21:30 시점 체류 요청 수가 급격하게 증가하였고, HikariCP의 Pending 쓰레드가 급격히 증가했습니다.
+
+또한, 힙 사용량도 급격히 증가하였습니다.
+
+최후에는 무수한 에러와 함께 Heap Out Of Memory로 JVM 프로세스 다운되었습니다.
+
+# 로그 확인
+
+21:30의 문맥을 파악하기 위해 로그를 분석해보았습니다.
+
+<img width="190" height="123" alt="{B6BB5B8B-AD85-4A3F-91D3-A8AD326D29DF}" src="https://github.com/user-attachments/assets/5d7636c2-87a7-4ecc-9a0b-66d6407e213e" />
+
+하나의 요청에서 6초를 소비함을 볼 수 있었습니다.
+
+<img width="1028" height="53" alt="{962E4F9B-773C-454C-B8E6-211DC2BECEC5}" src="https://github.com/user-attachments/assets/644a3df6-0be8-43c3-9d90-da0a8a406bcc" />
+
+<img width="298" height="19" alt="{FB1C377D-1E06-4780-A4AE-2642F9163A31}" src="https://github.com/user-attachments/assets/fd65e455-acde-4d50-9c7b-bfe39d3cdaf8" />
+
+재시도 원인을 살펴보면 문맥은 아래와 같았습니다.
+
+```
+1. 승인 요청을 받았고, DB 저장 후 외부 API 호출
+2. 외부 API 호출 중 알 수 없는 이유로, Timeout
+3. `ResourceAccessException`으로 재시도
+4. 이미 처리된 요청이므로 예외
+5. 동기식에서 2번의 외부 API 호출로 Latency의 급격한 증가
+```
+
+# 문제 분석
+
+우선, 아래와 같이 문제를 파악해야했습니다.
+
+1. 근본적으로 외부 API 호출에서 왜 Timeout이 되었는가?
+2. 에러가 폭증했을 때, 왜 heap Out Of Memory가 되었는가?
+
+# 외부 API 호출에서 에러가 났을 때
+
+외부 API의 경계는 아래의 3가지로 나누어 봐야한다고 생각했습니다.
+
+1. 요청 처리
+2. 네트워크 통신(I/O)과 외부 API
+3. 응답 처리(역직렬화)
+
+### 요청 처리
