@@ -80,7 +80,7 @@ PaymentKey로 멱등성을 책임지는데, 재시도를 통해 `이미 처리�
 
 때문에, 이 과정 중 유실 혹은 에러를 확인해야 했습니다.
 
-# TCP Dump + WireShark를 통한 분석
+# 프로파일링: TCP Dump + WireShark를 통한 분석
 
 <img width="1778" height="201" alt="{9903B7D3-52E1-4BFB-8ACB-FC023D80C177}" src="https://github.com/user-attachments/assets/07705b26-aa88-4796-800a-3dc9c114ae82" />
 
@@ -105,7 +105,38 @@ Syn -> Syn,Ack -> Ack 를 보니 새로운 커넥션이 생성되었습니다.
 
 <img width="1867" height="229" alt="{88D77D37-78EB-4C28-B442-6EC5ECBF6AC0}" src="https://github.com/user-attachments/assets/cdc5cb08-5ff5-4e77-96b0-34eceb201f1e" />
 
+아직, 부하 테스트 중 응답을 받지 않았음에도 소켓을 종료하는 FIN 패킷이 송신되었습니다.
 
+때문에, 외부 API 서버는 일단 보내던 응답을 모두 송신하고자 하였고, 이에 서버는 RST로 응답하였습니다.
 
-# 결국, NIC <-> JVM의 문제
+# 문제 분석: 서버가 왜 응답을 받기 전 FIN을 송신하였을까?
 
+<img width="534" height="205" alt="image" src="https://github.com/user-attachments/assets/14fd3e1d-7b71-4482-bed3-4f61094e93b8" />
+
+0.4초 간의 Major GC가 초당 0.2x번 즉, 4초에 한 번씩 0.4초간의 Stop The World가 일어났다는 뜻입니다.
+
+Major GC가 처음 발생한 시간이 21:30이었고, 이때, 체류 요청과 JVM 힙 사용량, DB 커넥션 풀, Hikari Pool 시간 등 모든 지표가 폭증한 것을 볼 수 있습니다.
+
+<img width="308" height="90" alt="image" src="https://github.com/user-attachments/assets/7faf9501-88f4-43ee-bcdf-1c2963475a1a" />
+
+<img width="775" height="180" alt="image" src="https://github.com/user-attachments/assets/9dc34e44-c06c-4962-9b45-c810d6dc8f3e" />
+
+<img width="277" height="28" alt="image" src="https://github.com/user-attachments/assets/4aab60f9-dab5-495f-a391-0e83c8006b55" />
+
+그리고 이 시각, Timeout으로 인해, 여러 응답 파싱에 실패한 것으로 관측됩니다.
+
+### `즉, Heap 압박, Major GC가 Stop The World를 하였고, 이로 Timeout, 에러 stack Trace 폭증, 서버 다운까지 이어졌다!`
+
+고 볼 수 있었습니다.
+
+# 문제 해결
+
+Serial GC : Young 영역이 차면, 비교적 빠른 Minor GC가 돌아가고, 여기서 살아남은 객체들이 Old로 승격합니다. 그 후 Old 마저 차면, Major GC를 수행합니다.
+
+1. 객체 생명 주기 단축: Minor GC 후 시점에 살아남은 객체를 최소화 합니다.
+
+2. 객체 생성 최소화: 객체 생성을 최소화하여, 힙 압박을 근본적으로 해결합니다.
+
+3. 객체 생성 제한: Back Pressure를 통한 동시 처리량을 제한하여, 서버 내 메모리 할당을 줄입니다.
+
+4. GC 알고리즘 변경: GC 알고리즘을 변경하여, 최적화 합니다.
