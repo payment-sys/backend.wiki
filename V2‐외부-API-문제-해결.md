@@ -70,9 +70,46 @@ PaymentKey로 멱등성을 책임지는데, 재시도를 통해 `이미 처리�
 1. 외부 API가 응답을 보냈지만, 우리 서버까지 안 온 경우
 2. 외부 API가 응답조차 안 보낸 경우
 
+이는 둘 다 응답을 못 받은 경우이기 떄문에, TCP 레벨에서 외부 API의 [SYN, PSH] 패킷을 못 받은 경우 2가지 모두 해당할 수 있었습니다.
+
 ### 응답 처리
 
 응답을 제대로 받지만, 역직렬화를 제대로 못하는 경우입니다.
 
-이 경우는 
+우리 서버에서는 `NIC -> Receive Socket Buffer -> Callback Queue(Tomcat) -> 역직렬화` 순으로 진행됩니다.
+
+때문에, 이 과정 중 유실 혹은 에러를 확인해야 했습니다.
+
+# TCP Dump + WireShark를 통한 분석
+
+<img width="1778" height="201" alt="{9903B7D3-52E1-4BFB-8ACB-FC023D80C177}" src="https://github.com/user-attachments/assets/07705b26-aa88-4796-800a-3dc9c114ae82" />
+
+위는 정상적인 TCP 요청<->응답 패킷 페이 로드입니다.(*3-Way-Handshake는 커넥션 재사용으로 없습니다.)
+
+|    |1|2|3|4|
+|---|---|---|---|---|
+|서버|Seq 1 --(400)--> 401 --(101)--> 502 --(5)--> 507 |요청 완료|Ack 616|Ack 621|
+|외부 API||Ack 401, 502, 507|Seq 311 --(305)--> 616|Seq 616 --(5)--> 621|
+
+위와 같이 Psh,Ack로 패킷을 분할하여 보내고, Ack로 받았음을 표시합니다.
+
+이 중 특별한 사항을 찾아보겠습니다.
+
+<img width="1713" height="67" alt="{AB51B077-8017-406D-AD26-A1833D049338}" src="https://github.com/user-attachments/assets/a8ad90e4-0295-4ca9-b2f2-543b4c8d55f0" />
+
+Syn -> Syn,Ack -> Ack 를 보니 새로운 커넥션이 생성되었습니다.
+
+즉, 해당 시점 외부 API 호출량의 증가로 인해 새로운 커넥션을 생성한 것이었습니다.
+
+해당 커넥션 기준 TCP Stream을 따라가보니, 아래와 같은 데이터가 발견되었습니다.
+
+<img width="1864" height="273" alt="{FC838BB1-39AE-4F6D-9C84-32F2D3526065}" src="https://github.com/user-attachments/assets/5c7b557e-0987-40eb-b787-2bc2d1920d5d" />
+
+대충 이건 원인이 아님
+
+<img width="805" height="135" alt="{D7FDECA6-5ED2-48F9-9727-7FFEEC64960D}" src="https://github.com/user-attachments/assets/0647d086-fcd1-4043-bd41-0762e8364116" />
+
+여러 네트워크 패킷 요청-응답을 살펴보았지만, 병목의 원인이 발견되지 않았습니다.(1.2초 이상의 Latency는 없었음)
+
+# 결국, NIC <-> JVM의 문제
 
