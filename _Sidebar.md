@@ -22,7 +22,7 @@
 
 <a href="https://github.com/payment-sys/backend/wiki/%EA%B4%80%EC%B8%A1%EA%B0%80%EB%8A%A5%EC%84%B1:-%EB%A1%9C%EA%B7%B8-%EC%8B%9C%EC%8A%A4%ED%85%9C"> 3. 관측가능성: 관측 가능성 문서화2(로그 시스템) </a>
 
-<a href="https://github.com/payment-sys/backend/wiki/V2%E2%80%90%EC%99%B8%EB%B6%80-API-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B01"> 4. 문제 분석: 외부 API Timeout, Heap OOM 문제 분석 With TCP Dump </a>
+<a href="https://github.com/payment-sys/backend/wiki/V2%E2%80%90%EC%99%B8%EB%B6%80-API-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B01"> 4. 문제 분석: 외부 API Timeout, Heap OOM 문제 분석 With TCP Dump(1편) </a>
 
 <a href="https://github.com/payment-sys/backend/wiki/V2%E2%80%90%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98:-%EC%8B%9C%EA%B0%84%E2%80%90%EA%B3%B5%EA%B0%84-%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%93%9C-%EC%98%A4%ED%94%84%EC%99%80-%EA%B5%AC%EC%A1%B0-%EB%B6%84%EC%84%9D%EC%9D%84-%ED%86%B5%ED%95%9C-%EA%B0%9C%EC%84%A0-%ED%95%84%EC%9A%94%EC%84%B1"> 3. 아키텍처: 시간-공간 트레이드 오프와 비동기 모델 도입 필요성 </a>
 
