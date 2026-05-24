@@ -103,13 +103,9 @@ Syn -> Syn,Ack -> Ack 를 보니 새로운 커넥션이 생성되었습니다.
 
 해당 커넥션 기준 TCP Stream을 따라가보니, 아래와 같은 데이터가 발견되었습니다.
 
-<img width="1864" height="273" alt="{FC838BB1-39AE-4F6D-9C84-32F2D3526065}" src="https://github.com/user-attachments/assets/5c7b557e-0987-40eb-b787-2bc2d1920d5d" />
+<img width="1867" height="229" alt="{88D77D37-78EB-4C28-B442-6EC5ECBF6AC0}" src="https://github.com/user-attachments/assets/cdc5cb08-5ff5-4e77-96b0-34eceb201f1e" />
 
-대충 이건 원인이 아님
 
-<img width="805" height="135" alt="{D7FDECA6-5ED2-48F9-9727-7FFEEC64960D}" src="https://github.com/user-attachments/assets/0647d086-fcd1-4043-bd41-0762e8364116" />
-
-여러 네트워크 패킷 요청-응답을 살펴보았지만, 병목의 원인이 발견되지 않았습니다.(1.2초 이상의 Latency는 없었음)
 
 # 결국, NIC <-> JVM의 문제
 
