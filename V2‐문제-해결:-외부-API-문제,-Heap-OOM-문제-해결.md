@@ -1,4 +1,7 @@
-# 프로파일링: Async-Profiler를 이용한 Alloc 분석
+# 프로파일링: Async-Profiler를 이용한 Alloc 분석과 Heap-Dump
+
+<img width="460" height="296" alt="image" src="https://github.com/user-attachments/assets/2b978c03-61d3-4ea0-ba51-b99c800c0d4e" />
+
 
 Async-Profiler를 이용하여 어느 구간에서 객체를 많이 생성하고 있는지 분석하였습니다.
 
