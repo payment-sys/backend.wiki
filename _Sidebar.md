@@ -30,6 +30,8 @@
 
 <h1> v3
 
+<a href="https://github.com/payment-sys/backend/wiki/V3%E2%80%90%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98:-%EB%B9%84%EB%8F%99%EA%B8%B0-%EB%AA%A8%EB%8D%B8-%EB%8F%84%EC%9E%85%EA%B3%BC-%EC%95%84%EC%9B%83%EB%B0%95%EC%8A%A4-%ED%8C%A8%ED%84%B4"> 1. 아키텍처: 비동기 모델 도입과 아웃박스 패턴 </a>
+
 <h1> CS
 
 <h3> OS
