@@ -12,6 +12,34 @@ Heap Dump 분석 결과, GC Root에서 도달 가능한 live object는 약 55.3M
 
 때문에, Async-Profiler를 이용하여 어느 구간에서 객체를 많이 생성하고 있는지 분석하였습니다.
 
+### Platform Thread: HTTP 처리 계열(약 13%)
+
+1. Tomcat Acceptor, Poller: 기본 요청 응답 소켓 처리(약 6.4%)
+
+2. HttpClient request, response: HttpClient 외부 API 요청 응답 처리(약 6.5%)
+
+### Virtual Thread: 로그 메트릭 등 모니터링 처리 계열(약 11%)
+
+1. prometheus: 메트릭 출력-히스토그램, guage 등(약 6%)
+
+2. Logback: 로그 출력, 저장 등(약 4.7%)
+
+### Virtual Thread: 비즈니스 처리 계열(약 74%)
+
+크게 3가지로 2개의 트랜잭션 처리, 1개의 외부 API 호출 처리로 나뉘었습니다.
+
+각각 약 22% 가량을 차지하였습니다.
+
+### Transaction 처리 분석
+
+1. createTransactionIfNecessary(2.5%): 
+
+2. proceedWithInvocation(13.91%): 실제 비즈니스 로직 수행
+
+3. commitTransactionAfterReturning(5.17%): 
+
+
+
 # 객체 생명 주기 단축: Minor GC 후 시점에 살아남는 객체를 최소화 합니다.
 
 
