@@ -32,13 +32,11 @@ Heap Dump 분석 결과, GC Root에서 도달 가능한 live object는 약 55.3M
 
 ### Transaction 처리 분석
 
-1. createTransactionIfNecessary(2.5%): 
+1. createTransactionIfNecessary(2.5%): 트랜잭션 처리를 위한 객체 생성
 
 2. proceedWithInvocation(13.91%): 실제 비즈니스 로직 수행
 
-3. commitTransactionAfterReturning(5.17%): 
-
-
+3. commitTransactionAfterReturning(5.17%): 트랜잭션 flush() 이후 commit 작업 밑 부가 작업
 
 # 객체 생명 주기 단축: Minor GC 후 시점에 살아남는 객체를 최소화 합니다.
 
