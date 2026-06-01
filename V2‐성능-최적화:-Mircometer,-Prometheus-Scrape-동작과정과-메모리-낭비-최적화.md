@@ -30,3 +30,35 @@
 
 때문에, Grafana에서 사용중인 메트릭을 제외한 나머지 메트릭을 꺼두는 방식이 메모리 효율면에서 더 낫다고 판단하였습니다.
 
+```java
+@Configuration
+public class MeterConfig {
+    @Bean
+    public MeterFilter dashboardMetricsOnlyFilter() {
+        return new MeterFilter() {
+            @Override
+            public MeterFilterReply accept(Meter.Id id) {
+                return isDashboardMetric(id.getName()) ? MeterFilterReply.NEUTRAL : MeterFilterReply.DENY;
+            }
+        };
+    }
+
+    private static boolean isDashboardMetric(String name) {
+        return name.equals("http.server.requests")
+                || name.equals("http.server.requests.active")
+                || name.equals("pay.api")
+                || name.startsWith("hikaricp.connections")
+                || name.equals("jvm.memory.used")
+                || name.equals("jvm.memory.committed")
+                || name.equals("jvm.gc.pause")
+                || name.equals("jvm.threads.live")
+                || name.equals("jvm.threads.peak")
+                || name.equals("jvm.threads.daemon")
+                || name.equals("process.cpu.usage")
+                || name.equals("system.cpu.usage");
+    }
+}
+```
+
+위처럼 현재 그라파나에서 사용하고 있는 특정 메트릭만을 수집할 수 있도록 하였습니다.
+
