@@ -38,11 +38,10 @@ Heap Dump 분석 결과, GC Root에서 도달 가능한 live object는 약 55.3M
 
 3. commitTransactionAfterReturning(5.17%): 트랜잭션 flush() 이후 commit 작업 밑 부가 작업
 
-# 객체 생명 주기 단축: Minor GC 후 시점에 살아남는 객체를 최소화 합니다.
-
-
-
 # 객체 생성 최소화: 객체 생성을 최소화하여, 힙 압박을 근본적으로 해결합니다.
+
+
+# 객체 생명 주기 단축: Minor GC 후 시점에 살아남는 객체를 최소화 합니다.
 
 
 
