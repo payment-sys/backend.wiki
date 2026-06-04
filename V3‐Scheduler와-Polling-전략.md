@@ -32,11 +32,44 @@ Scheduler는 1개의 쓰레드를 통해 DB의 저장 데이터를 가져옵니�
 
 # Batch Size, Batch Interval, Worker Count의 관계
 
-Polling을 통해 Batch 해온 데이터로 Worker가 작업을 수행합니다.
+요청이 들어오면 DB에 적재되고, Polling을 통해 Batch 해온 데이터로 Worker가 작업을 수행합니다.
 
 즉, 이와 같은 식이 성립합니다.
 
 ```
-처리율(Worker Count * Worker 처리 시간) >= 유입량(Batch Size * Batch 시간)
+DB에 요청이 쌓이지 않게 하는 조건
+
+초당 소비량(Batch Size / Batch Interval) >= 초당 생산량(요청량 / 1초)
 ```
 
+```
+Worker Thread Pool 버퍼에 BackLog가 쌓이지 않게 하는 조건
+
+초당 처리량(Worker Count / 평균 작업 처리 시간) >= 초당 소비량(Batch Size / Batch Interval)
+```
+
+# DB에 요청이 쌓이지 않게 하는 방법
+
+`초당소비량(Batch Size / Batch Interval) >= 초당 생산량(요청량 / 1초)`
+
+해당 프로젝트에서 목표 RPS는 200으로 요청량을 200으로 두겠습니다.
+
+즉, Batch Size / Batch Interval이 200보다 크거나 같아야 합니다.
+
+# Worker Thread Pool 버퍼에 BackLog가 쌓이지 않게 하는 방법
+
+Batch Size / Batch Interval이 최대 200입니다.
+
+즉, 초당 처리량이 최대 200이 될 수 있습니다.
+
+여기서 상관 관계를 봐야합니다.
+
+외부 API를 포함한 처리 시간은 대략 `1(외부 API 처리 시간)+α(나머지 코드 처리 시간)` 입니다.
+
+즉, `Worker Count / 1+α`가 200 이상 되게 해야합니다.
+
+때문에, Worker Count는 200보다 커야합니다.
+
+Batch Interval은 1초에 고정하고, Batch Size와 Worker Count를 같게 할 수 있습니다.
+
+하지만, 여기서 작업 처리 중 예외 처리로 인한 +α 비용이 있기 때문에, Batch Size 보다 Worker Count를 한두개 정도 크게 할 수 있겠습니다.
