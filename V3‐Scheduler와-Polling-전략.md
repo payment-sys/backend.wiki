@@ -48,28 +48,33 @@ Worker Thread Pool 버퍼에 BackLog가 쌓이지 않게 하는 조건
 초당 처리량(Worker Count / 평균 작업 처리 시간) >= 초당 소비량(Batch Size / Batch Interval)
 ```
 
-# DB에 요청이 쌓이지 않게 하는 방법
+### DB에 요청이 쌓이지 않게 하는 방법
 
 `초당소비량(Batch Size / Batch Interval) >= 초당 생산량(요청량 / 1초)`
 
-해당 프로젝트에서 목표 RPS는 200으로 요청량을 200으로 두겠습니다.
+해당 프로젝트에서 목표 RPS는 200으로 요청량을 200을 고정할 수 있겠습니다.
 
-즉, Batch Size / Batch Interval이 200보다 크거나 같아야 합니다.
+이는 Rate Limiter나 필터 Semaphore를 통해 제어할 수 있습니다.
+
+또한, Batch Size / Batch Interval이 200보다 크거나 같아야 합니다.
+
+이는 처리량과 관련이 있기 때문에, 처리량과 같이 고려해야 합니다.
 
 # Worker Thread Pool 버퍼에 BackLog가 쌓이지 않게 하는 방법
 
-Batch Size / Batch Interval이 최대 200입니다.
+`초당 처리량(Worker Count / 평균 작업 처리 시간) >= 초당 소비량(Batch Size / Batch Interval)`
 
-즉, 초당 처리량이 최대 200이 될 수 있습니다.
+|변수|설명|
+|Batch Size|쿼리 Limit으로 Batch Size는 가장 바꾸기 쉬움. 리소스 소모라 하더라도, Worker 보다 적은 리소스 사용|
+|Batch Interval|요청 처리 시간 뿐만 아니라 추가적인 Batch Interval 대기 때문에, Delay 없음|
+|Worker 갯수|쓰레드 생성과 삭제, 리소스 소모로 인해 고정 후 사용 권장|
+|Worker 평균 처리 시간| 고정 불가, 계속된 추적이 필요|
 
-여기서 상관 관계를 봐야합니다.
+Worker Count / 평균 작업 처리 시간 >= Batch Size / Batch Interval >= 요청량 / 1초
 
-외부 API를 포함한 처리 시간은 대략 `1(외부 API 처리 시간)+α(나머지 코드 처리 시간)` 입니다.
+`Worker Count / 평균 작업 처리 시간`을 크게 만들면 크게 할 수록 `Batch Size / Batch Interval` 또한 커질 수 있음
 
-즉, `Worker Count / 1+α`가 200 이상 되게 해야합니다.
+`Batch Size / Batch Interval`이 커질 수록 요청량 증가 가능합니다.
 
-때문에, Worker Count는 200보다 커야합니다.
+즉, 가장 먼저 `Worker Count / 평균 작업 처리 시간`의 최적 값을 찾는 것이 필요합니다.
 
-Batch Interval은 1초에 고정하고, Batch Size와 Worker Count를 같게 할 수 있습니다.
-
-하지만, 여기서 작업 처리 중 예외 처리로 인한 +α 비용이 있기 때문에, Batch Size 보다 Worker Count를 한두개 정도 크게 할 수 있겠습니다.
