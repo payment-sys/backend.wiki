@@ -54,6 +54,8 @@
 
 <a href="https://github.com/payment-sys/backend/wiki/JIT%EC%BB%B4%ED%8C%8C%EC%9D%BC%EA%B3%BC-Byte%E2%80%90Code"> 4. JIT 컴파일과 바이트 코드 </a>
 
+<a href="https://github.com/payment-sys/backend/wiki/Spring%E2%80%90%EC%98%88%EC%99%B8%EC%9D%98-%EC%A2%85%EB%A5%98%EC%99%80-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC-%EC%A0%84%EB%9E%B5"> 5. java 예외와 예외 처리 전략 </a>
+
 <h3> 네트워크
 
 <a href="https://github.com/payment-sys/backend/wiki/%EC%9D%91%EB%8B%B5%EC%9D%98-%EA%B2%BD%EB%A1%9C"> 5. 응답의 경로 </a>
