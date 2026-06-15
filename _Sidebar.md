@@ -60,4 +60,16 @@
 
 <a href="https://github.com/payment-sys/backend/wiki/%EC%9D%91%EB%8B%B5%EC%9D%98-%EA%B2%BD%EB%A1%9C"> 5. 응답의 경로 </a>
 
+<h3> DB
+
+<a href=""> 1. 서버에서 네트워크를 거쳐 DB에 요청이 도달하다.
+
+<a href=""> 2. DB에서 SQL을 해석하다.
+
+<a href=""> 3. 해석된 SQL로 실행 계획을 생성하고, 데이터에 접근하다.
+
+<a href=""> 4. 락과 트랜잭션, ACID, MVCC
+
+<a href=""> 5. 장애 발생과 Redo log, 복구
+
 <h3> Spring
