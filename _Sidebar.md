@@ -64,12 +64,10 @@
 
 <a href=""> 1. 서버에서 네트워크를 거쳐 DB에 요청이 도달하다.
 
-<a href=""> 2. DB에서 SQL을 해석하다.
+<a href="https://github.com/payment-sys/backend/wiki/2.-DB%EC%97%90%EC%84%9C-SQL%EC%9D%84-%ED%95%B4%EC%84%9D%ED%95%98%EA%B3%A0-%EC%88%98%ED%96%89%ED%95%98%EB%8B%A4."> 2. DB에서 SQL을 해석하고 수행하다.
 
-<a href=""> 3. 해석된 SQL로 실행 계획을 생성하고, 데이터에 접근하다.
+<a href=""> 3. 락과 트랜잭션, ACID, MVCC
 
-<a href=""> 4. 락과 트랜잭션, ACID, MVCC
-
-<a href=""> 5. 장애 발생과 Redo log, 복구
+<a href=""> 4. 장애 발생과 Redo log, 복구
 
 <h3> Spring
