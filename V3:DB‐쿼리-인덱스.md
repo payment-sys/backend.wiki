@@ -539,3 +539,36 @@ VALUES (
 
 인덱스, read-committed 등등 다했는데, commit이 줜나 느림
 => 뭐해야하냐 이제 commit 갯수를 줄여보자.
+
+select-update를 update-where로 전환
+
+MySQL [payment]> explain UPDATE payment_outbox
+    -> SET status = 'PROCESSING', attempt_count = attempt_count + 1
+    -> WHERE payment_outbox_id IN (678,679,680,681,682)
+    -> AND status = 'READY';
++----+-------------+----------------+------------+-------+------------------------------------+----------------------------+---------+-------+------+----------+------------------------------+
+| id | select_type | table          | partitions | type  | possible_keys                      | key                        | key_len | ref   | rows | filtered | Extra                        |
++----+-------------+----------------+------------+-------+------------------------------------+----------------------------+---------+-------+------+----------+------------------------------+
+|  1 | UPDATE      | payment_outbox | NULL       | range | PRIMARY,idx_payment_outbox_publish | idx_payment_outbox_publish | 2       | const |    1 |   100.00 | Using where; Using temporary |
++----+-------------+----------------+------------+-------+------------------------------------+----------------------------+---------+-------+------+----------+------------------------------+
+1 row in set, 1 warning (0.022 sec)
+
+이상한 쿼리
+
+힌트줌
+
+UPDATE payment_outbox FORCE INDEX (PRIMARY)
+SET status = 'PROCESSING',
+    attempt_count = attempt_count + 1
+WHERE payment_outbox_id IN (:ids)
+AND status = 'READY'
+
+힌트로 유니크 키인 pk를 타도록(클러스터링)
+했음에도 ㅅㅂ임
+
+커밋은 총 3개
+1. 커맨드 큐 저장
+2. 폴링, 마킹
+3. 외부 API 호출 결과 저장
+
+여기서 3번을 batch로 + 3번 누락 시 재시도(lease)하게 만듦
