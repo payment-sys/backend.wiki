@@ -33,3 +33,28 @@
 # 해결 방안
 
 이 문제를 해결하기 위해서는 Polling 주기를 새로 설정해야 했습니다.
+
+1. Data Insert 시 in-memory 신호로 Polling을 돌리는 경우
+
+Data가 Insert 되었을 때, Insert의 수를 기억하여, 그만큼 Polling을 돌리는 경우 입니다.
+
+하지만, 이 방식은 정확한 숫자를 기억하기 위한 동시성 제어가 필요했고, Insert Rollback 등의 문제에서 여러 구간에 걸쳐 memory에 원자적으로 데이터 insert 수를 업데이트 해야 했습니다.
+
+때문에, 불필요한 동시성 제어로 대기로 인한 병목이 발생할 가능성이 있었으며, Data의 수가 알 수 없는 예외에 의해 정합성이 맞지 않게 될 경우 DB에서 폴링해오지 못 할 가능성이 있었습니다.
+
+이러한 문제의 본질적인 해결 방안은 아래와 같습니다.
+
+- Data가 들어온 경우 : 빠르게 데이터를 Polling 해와야 합니다. (Delay 시간 + 외부 API 시간을 포함한 처리시간)으로 인한 지연을 최소화하여야 합니다.
+
+- Data가 더 이상 없는 경우 : DB에 불필요한 Credit소모를 줄이기 위해, Polling을 멈추거나, 줄여야 합니다.
+
+2. Data Insert 시 in-memory 신호로 Polling을 돌리되, Polling의 결괏값이 없을 경우 천천히 Delay를 늘립니다.
+
+이 경우는 3가지의 구성으로 데이터를 빠르고 안전하게 가져올 수 있게 합니다.
+
+- In-Memory Siganl : 바로 Scheduling을 돌게 하여 Back-Off를 적용한 Delay 시간으로 지연이 증가함을 방지합니다.
+- Back Off : DB에 Polling할 데이터가 없을 경우 서서히 적용하여, 불필요한 리소스 낭비를 줄입니다.
+- Polling : In-Memory Signal에서 미처 잡지 못한 데이터를 2차적으로 확인합니다.
+
+
+
