@@ -114,8 +114,15 @@ Worker Thread Pool 버퍼에 BackLog가 쌓이지 않게 하는 조건
 
 이 원인을 확인하기 위해 Async-Profiler CPU를 확인해보았습니다.
 
-
-
+구간 | 196 | 300 | 변화
+-- | -- | -- | --
+Cont thaw return barrier | 41.9% | 36.1% | -5.8%p
+ForkJoinWorkerThread.run | 19.1% | 31.2% | +12.1%p
+java/lang/Thread.run | 17.2% | 19.8% | +2.6%p
+clone | 11.5% | 2.5% | -9.0%p
+InnocuousThread.run | 6.2% | 7.1% | +0.9%p
+HttpClientImpl$SelectorManager.run | 2.8% | 3.1% | +0.3%p
+nmethod_entry_barrier | 0.6% | 0.0% | -0.6%p
 
 # 결과 반영 구간 - HikariCP와 결과 대기
 
