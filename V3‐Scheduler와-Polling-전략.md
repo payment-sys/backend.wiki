@@ -132,6 +132,16 @@ nmethod_entry_barrier | 0.6% | 0.0% | -0.6%p
 
 > 관측 지표: HikariCP 사용량과 그에 따른 결과 응답 대기
 
+초기 총 8개의 Connection 제한을 통해, 결과 반영을 하고자 하였습니다.
+
+하지만, Pending 상태의 쓰레드가 생겨나며, 다량의 `Queue is Capacity`라는 메시지와 함꼐, 429 에러를 발생시켰습니다.
+
+즉, 8개의 커넥션 사용량에 대한 부하가 증가하며, 초기 설정했던, 톰캣의 동시성 min 8, max 30, max-queue 100, timeout 1.8초의 설정 값이 무너지기 시작했습니다.
+
+<img width="259" height="183" alt="{4565841A-D36E-4FA7-8CBB-5A9D8A030C3E}" src="https://github.com/user-attachments/assets/a3e6076b-211b-45ca-909c-004cd976a819" />
+
+병목의 원인은 HikariCP 
+
 # 폴링
 
 폴링 또한 HikariCP를 이용했습니다.
