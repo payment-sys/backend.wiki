@@ -140,17 +140,18 @@ nmethod_entry_barrier | 0.6% | 0.0% | -0.6%p
 
 <img width="259" height="183" alt="{4565841A-D36E-4FA7-8CBB-5A9D8A030C3E}" src="https://github.com/user-attachments/assets/a3e6076b-211b-45ca-909c-004cd976a819" />
 
-병목의 원인은 HikariCP 
+병목의 원인은 HikariCP Write Latency 였습니다. 초당 600개 가량의 쓰기가 발생하며, commit의 시간이 길어졌습니다.
 
-# 폴링
+이를 해결하기 위해서는 아래 3가지 방법이 필요했습니다.
 
-폴링 또한 HikariCP를 이용했습니다.
+1. 결과 저장 transaction batch 처리로 write 트랜잭션 줄이기
+- 외부 API 결과 batch 실패 시 대량의 batch 결과 저장 재시도 필요. 한 번의 트랜잭션 필요
+- 각기 다른 latency를 queue로 다시 모아 batch 처리 어려움
+2. fsync group commit 직후 binlog fsync 및 redo log 비동기 배치 처리
+- 결제 도메인 장애 시 DB 복구 어려움
+3. 상태 update 트랜잭션 줄이기
+- 상태 outbox 저장 시 바로 `published`로 저장
 
-1개의 조회와 1개의 mark 업데이트가 있었습니다.
+그렇게 과감하게 Polling 전략을 버리고, 아웃박스 저장 직후 바로 외부 API로 요청을 보내는 방식을 선택하였습니다.
 
-하지만, 가상 쓰레드 제출 Limiter를 통해 가상 쓰레드 제출 구간의 능력에 맞게 유동적으로 조절할 수 있었기 때문에,
-
-이 구간은 가상 쓰레드 제출 구간에 의존하는 경향이 있었습니다.
-
-때문에, 이 구간은 "가상 쓰레드 제출 시 최대한으로 이용할 수 있는가?"를 중점적으로 관측하였습니다.
 
