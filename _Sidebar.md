@@ -30,13 +30,13 @@
 
 <a href="https://github.com/payment-sys/backend/wiki/V2%E2%80%90%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94:-Mircometer,-Prometheus-Scrape-%EB%8F%99%EC%9E%91%EA%B3%BC%EC%A0%95%EA%B3%BC-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EB%82%AD%EB%B9%84-%EC%B5%9C%EC%A0%81%ED%99%94"> 4. 문제 해결: 모니터링 Metric Histogram 카디널리티 최적화 </a>
 
-<h1> v3 - Outbox, DB Command Queue 기반 생산-소비 모델 도입
+<h1> v3 - Outbox, DB Command Queue Polling 기반 생산-소비 모델 도입
 
 <a href="https://github.com/payment-sys/backend/wiki/V3%E2%80%90%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98:-%EB%B9%84%EB%8F%99%EA%B8%B0-%EB%AA%A8%EB%8D%B8-%EB%8F%84%EC%9E%85%EA%B3%BC-%EC%95%84%EC%9B%83%EB%B0%95%EC%8A%A4-%ED%8C%A8%ED%84%B4"> 1. 아키텍처: 비동기 모델 도입과 아웃박스 패턴 </a>
 
 <a href="https://github.com/payment-sys/backend/wiki/V3%E2%80%90Scheduler%EC%99%80-Polling-%EC%A0%84%EB%9E%B5"> 2. 아키텍처: 아웃박스 스케쥴러와 폴링 전략 </a>
 
-<h1> v4 - 수직 확장 후 여러 테스트
+<h1> v4 - Outbox, AfterTransactionCommit 비동기 기반 모델 도입
 
 
 
