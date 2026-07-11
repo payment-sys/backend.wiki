@@ -2,10 +2,6 @@
 
 <h1><a href="https://github.com/payment-sys/backend/wiki/%EA%B2%B0%EC%A0%9C-%EC%9A%94%EA%B5%AC-%EC%82%AC%ED%95%AD">결제 요구 사항</a>
 
-<h1> V0 - 시작하며
-
-<a href=>
-
 <h1> V1 - 동기식 결제
 
 <a href="https://github.com/payment-sys/backend/wiki/v1-%E2%80%90%EA%B5%AC%ED%98%84:-%EB%8F%99%EA%B8%B0%EC%8B%9D-%EA%B2%B0%EC%A0%9C-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%ED%98%84"> 1. 구현: 동기식 결제 시스템 구현 </a>
