@@ -39,3 +39,6 @@ Grafana | Prometheus의 메트릭, Loki의 로그, Tempo의 트레이스를 하�
 4. 그라파나에서 PromQL로 Prometheus의 시계열 데이터를 조회할 수 있습니다.
 
 5. 또한, Log와 Trace도 조회하여 가져옵니다.
+
+# 배포 방식
+
