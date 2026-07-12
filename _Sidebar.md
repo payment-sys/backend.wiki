@@ -10,9 +10,9 @@
 
 <a href=https://github.com/payment-sys/backend/wiki/%EA%B4%80%EC%B8%A1-%EA%B0%80%EB%8A%A5%EC%84%B1%EC%9D%84-%EC%9C%84%ED%95%9C-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B5%AC%EC%B6%95-With-Docker,-Docker-Compose> 5. 관측 가능성을 위한 인프라 구축 [실전]</a>
 
-<a href=https://github.com/payment-sys/backend/wiki/%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8%EB%A5%BC-%EC%9C%84%ED%95%9C-JMeter%EC%99%80-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%9D%B4%EB%A1%A0> 6. Jmeter와 성능 테스트 이론 </a>
+<a href=https://github.com/payment-sys/backend/wiki/%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8%EB%A5%BC-%EC%9C%84%ED%95%9C-JMeter%EC%99%80-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%9D%B4%EB%A1%A0> 6. Jmeter와 성능 테스트 [이론] </a>
 
-<a href="https://github.com/payment-sys/backend/wiki/v1%E2%80%90%EB%AC%B8%EC%A0%9C%ED%95%B4%EA%B2%B0:-%EA%B2%B0%EC%A0%9C-%EC%8A%B9%EC%9D%B8-API-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A4%91-HikariCP-%EC%BB%A4%EB%84%A5%EC%85%98-%ED%92%80-%EB%B3%91%EB%AA%A9-%EB%B6%84%EC%84%9D-%EB%B0%8F-OSIV-%EB%B9%84%ED%99%9C%EC%84%B1%ED%99%94%EB%A5%BC-%ED%86%B5%ED%95%9C-%EA%B0%9C%EC%84%A0"> 7. OSIV, Connection Handler Mode 설정을 통한 커넥션 점유 개선</a>
+<a href="https://github.com/payment-sys/backend/wiki/v1%E2%80%90%EB%AC%B8%EC%A0%9C%ED%95%B4%EA%B2%B0:-%EA%B2%B0%EC%A0%9C-%EC%8A%B9%EC%9D%B8-API-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A4%91-HikariCP-%EC%BB%A4%EB%84%A5%EC%85%98-%ED%92%80-%EB%B3%91%EB%AA%A9-%EB%B6%84%EC%84%9D-%EB%B0%8F-OSIV-%EB%B9%84%ED%99%9C%EC%84%B1%ED%99%94%EB%A5%BC-%ED%86%B5%ED%95%9C-%EA%B0%9C%EC%84%A0"> 7. OSIV, Connection Handler Mode 설정을 통한 커넥션 점유 개선[실전] </a>
 
 <a href=> 8. 낙관락과 비관락 [이론]
 
