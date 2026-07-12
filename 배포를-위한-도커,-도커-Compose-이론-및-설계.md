@@ -102,14 +102,44 @@ Disk | Mount namespace, OverlayFS, Volume, I/O cgroup | 파일 시스템 분리,
 
 도커는 컨테이너마다 독립된 네트워크 환경을 제공할 수 있습니다.
 
-<img width="500" height="400" alt="image" src="https://github.com/user-attachments/assets/82ba2592-d5ad-41e1-9525-0fc0d2d9666a" />
-<img width="500" height="400" alt="image" src="https://github.com/user-attachments/assets/5368954c-6f3a-406b-be56-fae25e42482c" />
-<img width="500" height="400" alt="image" src="https://github.com/user-attachments/assets/78ff40aa-d77f-4f44-882e-c94dadf66cbb" />
+<img width="1236" height="924" alt="image" src="https://github.com/user-attachments/assets/c4db8c66-2e54-4452-88b2-ccf3445ee58d" />
 
+위와 같이 내부에서 가상의 네트워크 통신을 하기 때문에, 도커 컨테이너에 Docker Network를 붙여줘야 합니다.
 
 ### CPU의 격리
 
+목적 | 개념 | 설명
+-- | --
+최대 사용량 제한 | CPU quota, period | period 동안 quota 시간만큼의 CPU를 사용하는 것을 허가한다.
+경쟁 시 우선순위 | CPU weight/share | .. |
+특정 코어만 사용 | cpuset | .. |
+
+하지만, 아래의 글처럼 CPU를 제한하는 일은 사용하지 않는것이 좋겠습니다.
+
+<a href=https://home.robusta.dev/blog/stop-using-cpu-limits> cpu 제한 멈춰! </a>
+
 ### Memory의 격리
+
+```
+services:
+  payment-backend:
+    image: payment-backend
+    mem_limit: 512m
+    mem_reservation: 400m
+```
+
+위와 같은 설정으로 메모리를 제한할 수 있습니다.
+
+트리 구조로 관리되는 cgroup이 메모리 사용량을 추적하여, 설정 값 이상 메모리를 사용한다면, 메모리를 제한합니다.
+
+설정 | mem_reservation | mem_limit | 동작
+-- | -- | -- | --
+둘 다 없음 | 없음 | 없음 | 명시적 제한 없이 호스트 메모리 사용
+Limit만 설정 | 없음 | 512MB | 512MB까지 사용, 초과 시 OOM 가능
+Reservation만 설정 | 400MB | 없음 | 경합 시 400MB 아래로 회수하려 하지만 절대 상한 없음
+Reservation < Limit | 400MB | 512MB | 정상적으로 512MB까지 사용 가능, 경합 시 400MB를 목표로 회수
+Reservation = Limit | 512MB | 512MB | soft limit 구간이 없어 사실상 512MB hard limit만 의미 있음
+Reservation > Limit | 600MB | 512MB | 잘못된 구성에 가까움. Hard limit 512MB가 먼저 적용되어 reservation은 의미 없음
 
 ### Disk의 격리
 
