@@ -10,7 +10,7 @@
 
 <a href=https://github.com/payment-sys/backend/wiki/%EA%B4%80%EC%B8%A1-%EA%B0%80%EB%8A%A5%EC%84%B1%EC%9D%84-%EC%9C%84%ED%95%9C-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B5%AC%EC%B6%95-With-Docker,-Docker-Compose> 5. 관측 가능성을 위한 인프라 구축 </a>
 
-<a href=> 6. Jmeter와 성능 테스트 이론 </a>
+<a href=https://github.com/payment-sys/backend/wiki/%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8%EB%A5%BC-%EC%9C%84%ED%95%9C-JMeter%EC%99%80-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%9D%B4%EB%A1%A0> 6. Jmeter와 성능 테스트 이론 </a>
 
 <a href="https://github.com/payment-sys/backend/wiki/v1%E2%80%90%EA%B4%80%EC%B8%A1%EA%B0%80%EB%8A%A5%EC%84%B1:-%EA%B2%BD%EA%B3%84-%EB%B3%84-%EB%A1%9C%EA%B7%B8-%EC%88%98%EC%A7%91%EC%9D%84-%ED%86%B5%ED%95%9C-%EC%9E%A5%EC%95%A0-%EC%9B%90%EC%9D%B8-%EB%B6%84%EC%84%9D"> 2. 관측가능성: 경계별 로그 수집을 통한 장애 원인 분석 </a>
 
