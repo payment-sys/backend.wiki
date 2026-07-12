@@ -1,29 +1,32 @@
+# 관측 목표 정의
+
+1. `요청 -> 네트워크 -> 서버 -> OS -> JVM(Process) -> App -> 외부 API -> DB`의 요청 흐름을 메트릭을 통해 병목 구간을 파악합니다.
+2. 병목 구간 파악 후 해당 병목 구간의 어떤 행위가 병목을 일으켰는지 로그를 통해 파악합니다.
+3. 만일, 로그만으로 파악하기 어려울 시 App 내부 요청의 흐름을 구체적으로 파악하기 위해 Trace를 확인합니다.
+
+# 관측 대상과 관측 데이터 정의
+
+관측 대상 | 관측 데이터 | 생성·노출 도구 | 수집·전송 도구 | 저장소
+-- | -- | -- | -- | --
+서비스 요청 | RPS, Throughput, 평균·P50·P95·P99·Max Latency, 에러율 | Spring Boot Actuator, Micrometer | Grafana Alloy가 메트릭 엔드포인트 Scrape 후 전송 | Prometheus
+CPU | 전체 CPU 사용률, JVM CPU 사용률, CPU 모드별 사용률, Load Average, CPU Wait, Context Switch | Alloy Unix Exporter, Micrometer | Grafana Alloy | Prometheus
+디스크 | Read·Write Throughput, IOPS, 사용률, Read·Write Latency | Alloy Unix Exporter | Grafana Alloy | Prometheus
+메모리 | 사용률, Free, Cached, Buffer, Anonymous Memory, Swap 사용량 | Alloy Unix Exporter | Grafana Alloy | Prometheus
+메모리 압박 | Memory Pressure, Page Fault, Major Page Fault, Reclaim, AllocStall, Swap In·Out | Alloy Unix Exporter | Grafana Alloy | Prometheus
+네트워크·TCP | TCP 재전송, Timeout, RST, SYN 재전송, Listen Queue Drop, 송수신 오류·Drop | Alloy Unix Exporter | Grafana Alloy | Prometheus
+파일 디스크립터 | 열린 파일 디스크립터 수 | Alloy Process Exporter | Grafana Alloy | Prometheus
+JVM | Heap, Eden·Survivor·Old 영역, GC, JVM CPU, Thread, 프로세스 RSS·Swap | JVM, Spring Boot Actuator, Micrometer, Process Exporter | Grafana Alloy | Prometheus
+DB Connection Pool | 사용 중·유휴·최대 Connection, Pending, Connection 획득·사용 시간 | HikariCP, Micrometer | Grafana Alloy | Prometheus
+애플리케이션 로그 | API 요청·응답, 비즈니스 처리, 외부 API 실패, 예외 Stack Trace | Spring Boot, Logback | Grafana Alloy가 로그 파일을 Tailing하여 전송 | Loki
+JVM 로그 | GC 로그, JVM 경고·오류, 애플리케이션 실행 상태 | JVM, Spring Boot | Grafana Alloy가 파일 또는 컨테이너 로그 수집 | Loki
+OS·Kernel 로그 | OOM, 프로세스 종료, 디스크·네트워크 오류, 커널 이벤트 | Linux Kernel, systemd-journald | Grafana Alloy가 Journal 또는 로그 파일 수집 | Loki
+트레이스 | 요청 처리 경로, Span별 처리 시간, DB·외부 API 호출 시간, 오류 구간 | OpenTelemetry Java Agent | Java Agent가 OTLP로 Alloy에 전달하고 Alloy가 전송 | Tempo
+
 # 아키텍처
 
 <img width="836" height="414" alt="image" src="https://github.com/user-attachments/assets/130b00c6-2d86-4ee7-9bec-af0517eca804" />
 
 관측을 위한 아키텍처는 위와 같습니다.
-
-### 1. Payment Server
-
-기술 | 선택 이유
--- | --
-AWS EC2 t3.micro | 초기에는 작은 인스턴스로 시작하여 운영 비용을 최소화하고, 부하 테스트와 리소스 관측 결과를 바탕으로 추후 수직·수평 확장하기 위해 선택
-Java 21 | 외부 API 호출과 같은 I/O 대기 작업을 가상 스레드로 처리하여, 적은 플랫폼 스레드로 많은 동시 요청을 처리하기 위해 선택
-Spring Boot | 기존에 학습한 Java·Spring 기반 지식을 활용해 빠르게 애플리케이션을 구현하고, Actuator와 Micrometer를 통해 관측 데이터를 쉽게 노출하기 위해 선택
-Grafana Alloy | 내장 Exporter와 다양한 수집 컴포넌트를 활용하여 메트릭, 로그, 트레이스를 통합 수집하고, Prometheus·Loki·Tempo 등의 저장소로 전달하기 위해 선택
-OpenTelemetry Java Agent | 애플리케이션 코드를 직접 수정하지 않고도 HTTP 요청, DB 쿼리, 외부 API 호출 등의 구간을 자동 계측하고, 요청 처리 흐름과 구간별 지연 시간을 트레이스로 수집하기 위해 선택
-
-### 2. Monitoring Server
-
-기술 | 선택 이유
--- | --
-Prometheus | Spring Boot Actuator, Micrometer 및 Exporter가 노출하는 시계열 메트릭을 저장하고, PromQL을 통해 처리량·지연 시간·CPU·메모리 등의 변화를 분석하기 위해 선택
-Grafana Loki | 애플리케이션과 운영체제 로그를 저장하고, 메트릭으로 발견한 이상 시간대의 구체적인 예외와 실행 맥락을 확인하기 위해 선택
-Grafana Tempo | OpenTelemetry Java Agent가 생성한 트레이스를 저장하고, 하나의 요청이 거친 처리 경로와 DB·외부 API 등 구간별 지연 시간을 파악하기 위해 선택
-Grafana | Prometheus의 메트릭, Loki의 로그, Tempo의 트레이스를 하나의 대시보드에서 통합 조회하고, 신호 간 상관관계를 분석하기 위해 선택
-
-# 관측 데이터 흐름
 
 1. Payment Server의 메트릭, 로그, 트레이스를 Alloy로 수집 후 각 데이터를 Monitoring Server로 Push합니다.
 
