@@ -22,3 +22,20 @@ Prometheus | Spring Boot Actuator, Micrometer 및 Exporter가 노출하는 시�
 Grafana Loki | 애플리케이션과 운영체제 로그를 저장하고, 메트릭으로 발견한 이상 시간대의 구체적인 예외와 실행 맥락을 확인하기 위해 선택
 Grafana Tempo | OpenTelemetry Java Agent가 생성한 트레이스를 저장하고, 하나의 요청이 거친 처리 경로와 DB·외부 API 등 구간별 지연 시간을 파악하기 위해 선택
 Grafana | Prometheus의 메트릭, Loki의 로그, Tempo의 트레이스를 하나의 대시보드에서 통합 조회하고, 신호 간 상관관계를 분석하기 위해 선택
+
+# 관측 데이터 흐름
+
+1. Payment Server의 메트릭, 로그, 트레이스를 Alloy로 수집 후 각 데이터를 Monitoring Server로 Push합니다.
+
+2. 각각의 데이터를 수집 저장합니다.
+    - **Metric**: Micrometer와 Alloy의 내장 Exporter가 노출한 메트릭을 Alloy가 주기적으로 Scrape한 후, `remote_write`를 통해 Prometheus로 전송합니다.
+    - **Log**: 애플리케이션이 파일에 출력한 로그를 Alloy가 Tailing 방식으로 수집하여 Loki로 전송합니다.
+    - **Trace**: OpenTelemetry Java Agent가 애플리케이션을 자동 계측하여 Trace 데이터를 생성하고, OTLP 방식으로 Alloy에 전송합니다. Alloy는 이를 수집·가공한 후 Tempo로 전달합니다.
+
+3. 그 후, Prometheus-Metric, Loki-Log, Tempo-Trace를 저장합니다.
+
+3. 그라파나에서는 Prometheus, Loki, Tempo 각각을 Datasource로 등록합니다.
+
+4. 그라파나에서 PromQL로 Prometheus의 시계열 데이터를 조회할 수 있습니다.
+
+5. 또한, Log와 Trace도 조회하여 가져옵니다.
