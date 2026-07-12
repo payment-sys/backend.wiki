@@ -35,6 +35,8 @@ Hypervisor: 다른 VM이 CPU를 사용 중이므로 대기
 
 # Linux의 Cgroup과 namespace
 
+도커는 기본적으로 Linux의 cgroup과 namespace를 이용합니다.
+
 ### Cgroup-core
 
 Linux 커널이 여러 프로세스와 쓰레드를 하나의 그룹으로 묶고, 해당 그룹이 사용하는 CPU, 메모리, 디스크, 프로세스 수 등의 자원을 측정하고 제한하는 기능입니다.
@@ -100,26 +102,10 @@ Disk | Mount namespace, OverlayFS, Volume, I/O cgroup | 파일 시스템 분리,
 
 도커는 컨테이너마다 독립된 네트워크 환경을 제공할 수 있습니다.
 
-```
-Spring 컨테이너
-- IP: 172.18.0.2
-- localhost: Spring 자기 자신
+<img width="500" height="400" alt="image" src="https://github.com/user-attachments/assets/82ba2592-d5ad-41e1-9525-0fc0d2d9666a" />
+<img width="500" height="400" alt="image" src="https://github.com/user-attachments/assets/5368954c-6f3a-406b-be56-fae25e42482c" />
+<img width="500" height="400" alt="image" src="https://github.com/user-attachments/assets/78ff40aa-d77f-4f44-882e-c94dadf66cbb" />
 
-MySQL 컨테이너
-- IP: 172.18.0.3
-- localhost: MySQL 자기 자신
-```
-
-1. 컨테이너마다 localhost가 다릅니다.
-    - Spring 컨테이너에서 MySQL 컨테이너로 접근하려면, 하나의 서버에 있음에도, 172.18.0.3으로 접근해야 합니다.
-
-2. 서비스 이름은 DNS가 되고, 도커는 DNS와 IP를 매핑해줍니다.
-    - 172.18.0.3:3306 대신 mysql:3306으로 접근할 수 있습니다. 
-
-3. 각 컨테이너 Port는 독립적입니다.
-    - MySQL 컨테이너에서 3306을 썼더라도, Spring 컨테이너에서 3306을 사용할 수 있습니다.
-
-4. 
 
 ### CPU의 격리
 
