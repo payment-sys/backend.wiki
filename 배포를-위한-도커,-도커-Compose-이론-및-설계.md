@@ -75,7 +75,7 @@ cgroup이 공유 자원 사용률을 측정 제한했다면, namespace는 컨테
 
 Network, Mount(file sys), IPC, User 권한, Cgroup, Time 등을 namespace 별 격리할 수 있습니다.
 
-# Docker
+# Docker 격리
 
 Docker는 애플리케이션과 실행에 필요한 환경을 하나의 이미지로 묶고, 이를 격리된 컨테이너 형태로 실행·배포하게 해주는 플랫폼입니다.
 
@@ -87,4 +87,37 @@ Docker는 애플리케이션과 실행에 필요한 환경을 하나의 이미�
 
 이 물리적으로 공유되는 리소스를 컨테이너 별 격리 시킬 수 있습니다.
 
-### 
+cgroup-core와 같이 도커의 컨테이너는 Main Process-Sub Process의 트리 구조로 관리됩니다.
+
+대상 | 주요 Linux 기술 | 역할
+-- | -- | --
+Network | Network namespace | IP, 인터페이스, 라우팅, 포트 공간 분리
+CPU | cgroup CPU controller | CPU 사용량, 우선순위, 코어 접근 통제
+Memory | cgroup Memory controller | 메모리 상한, 회수, OOM 처리
+Disk | Mount namespace, OverlayFS, Volume, I/O cgroup | 파일 시스템 분리, 영속성, 디스크 I/O 통제
+
+### Network의 격리
+
+### CPU의 격리
+
+### Memory의 격리
+
+### Disk의 격리
+
+# Docker 구성 요소
+
+### DockerFile
+
+### Docker Image
+
+### Docker Container
+
+### Docker 간단 명령어
+
+### Docker 멀티 스테이지 빌드
+
+# Docker Compose
+
+# Docker Container 생명주기
+
+# 보안
