@@ -1,14 +1,14 @@
 흐름에 따른 공부 과정
 
-<a href="https://github.com/payment-sys/backend/wiki/v1-%E2%80%90%EA%B5%AC%ED%98%84:-%EB%8F%99%EA%B8%B0%EC%8B%9D-%EA%B2%B0%EC%A0%9C-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%ED%98%84"> 1. 외부 API의 트랜잭션 격리를 고려한 동기식 결제 시스템 구현 </a>
+<a href="https://github.com/payment-sys/backend/wiki/v1-%E2%80%90%EA%B5%AC%ED%98%84:-%EB%8F%99%EA%B8%B0%EC%8B%9D-%EA%B2%B0%EC%A0%9C-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%ED%98%84"> 1. 외부 API의 트랜잭션 격리를 고려한 동기식 결제 시스템 구현 [실전] </a>
 
-<a href=https://github.com/payment-sys/backend/wiki/%EA%B4%80%EC%B8%A1-%EA%B0%80%EB%8A%A5%EC%84%B1-3%EC%9A%94%EC%86%8C%EC%99%80-%EA%B4%80%EC%B8%A1-%EB%8F%84%EA%B5%AC%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%9C-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B4%80%EC%B8%A1-%E2%80%90-%EC%9D%B4%EB%A1%A0%ED%8E%B8> 2. 관측 가능성 이론 </a>
+<a href=https://github.com/payment-sys/backend/wiki/%EA%B4%80%EC%B8%A1-%EA%B0%80%EB%8A%A5%EC%84%B1-3%EC%9A%94%EC%86%8C%EC%99%80-%EA%B4%80%EC%B8%A1-%EB%8F%84%EA%B5%AC%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%9C-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B4%80%EC%B8%A1-%E2%80%90-%EC%9D%B4%EB%A1%A0%ED%8E%B8> 2. 관측 가능성 [이론] </a>
 
-<a href=https://github.com/payment-sys/backend/wiki/%EB%B0%B0%ED%8F%AC%EB%A5%BC-%EC%9C%84%ED%95%9C-%EB%8F%84%EC%BB%A4,-%EB%8F%84%EC%BB%A4-Compose-%EC%9D%B4%EB%A1%A0-%EB%B0%8F-%EC%84%A4%EA%B3%84> 3. 인프라 구축을 위한 Docker, Docker Compose </a>
+<a href=https://github.com/payment-sys/backend/wiki/%EB%B0%B0%ED%8F%AC%EB%A5%BC-%EC%9C%84%ED%95%9C-%EB%8F%84%EC%BB%A4,-%EB%8F%84%EC%BB%A4-Compose-%EC%9D%B4%EB%A1%A0-%EB%B0%8F-%EC%84%A4%EA%B3%84> 3. 인프라 구축을 위한 Docker, Docker Compose [이론] </a>
 
-<a href=https://github.com/payment-sys/backend/wiki/%EB%B0%B0%ED%8F%AC%EB%A5%BC-%EC%9C%84%ED%95%9C-Github-Action%EA%B3%BC-CI-CD> 4. 배포를 위한 Github Action과 CI/CD </a>
+<a href=https://github.com/payment-sys/backend/wiki/%EB%B0%B0%ED%8F%AC%EB%A5%BC-%EC%9C%84%ED%95%9C-Github-Action%EA%B3%BC-CI-CD> 4. 배포를 위한 Github Action과 CI/CD [이론] </a>
 
-<a href=https://github.com/payment-sys/backend/wiki/%EA%B4%80%EC%B8%A1-%EA%B0%80%EB%8A%A5%EC%84%B1%EC%9D%84-%EC%9C%84%ED%95%9C-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B5%AC%EC%B6%95-With-Docker,-Docker-Compose> 5. 관측 가능성을 위한 인프라 구축 </a>
+<a href=https://github.com/payment-sys/backend/wiki/%EA%B4%80%EC%B8%A1-%EA%B0%80%EB%8A%A5%EC%84%B1%EC%9D%84-%EC%9C%84%ED%95%9C-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B5%AC%EC%B6%95-With-Docker,-Docker-Compose> 5. 관측 가능성을 위한 인프라 구축 [실전]</a>
 
 <a href=https://github.com/payment-sys/backend/wiki/%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8%EB%A5%BC-%EC%9C%84%ED%95%9C-JMeter%EC%99%80-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%9D%B4%EB%A1%A0> 6. Jmeter와 성능 테스트 이론 </a>
 
