@@ -143,6 +143,30 @@ Reservation > Limit | 600MB | 512MB | 잘못된 구성에 가까움. Hard limit 
 
 ### Disk의 격리
 
+도커 컨테이너는 이미지를 컨테이너로 감쌈으로 생성됩니다.
+
+이 이미지는 하나의 파일이 아닌, 여러개의 디렉토리를 모아 하나의 파일처럼 보여주는 `Union File System`을 기반으로 합니다.
+
+도커 이미지는 Docker File에 명령어 집합을 정의함으로 생성됩니다.
+
+```
+FROM ubuntu:24.04
+RUN apt-get update
+RUN apt-get install -y nginx
+COPY app.jar /app/app.jar
+```
+
+위와 같은 Docker File이 있을 때, 아래와 같이 Layer가 생성됩니다.
+
+```
+Layer 4: /app/app.jar 추가 => Image Layer
+Layer 3: nginx 관련 파일 추가 => Image Layer
+Layer 2: apt 패키지 목록 추가 => Image Layer
+Layer 1: ubuntu:24.04 기본 파일 => Base Image Layer
+```
+
+
+
 # Docker 구성 요소
 
 ### DockerFile
