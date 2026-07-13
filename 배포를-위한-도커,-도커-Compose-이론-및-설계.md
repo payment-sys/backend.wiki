@@ -180,20 +180,15 @@ Volume 사용을 고려할 시 고려해야할 점은 아래와 같습니다.
 파일 생성·수정·삭제가 빈번한가? | 잦은 파일 작업은 OverlayFS의 경로 탐색, inode 변경, 디렉터리 메타데이터 갱신, 삭제 표시인 whiteout 처리 비용을 증가시키기 때문이다.
 컨테이너 삭제 후에도 보존해야 하는가? | Container Writable Layer는 컨테이너 삭제 시 함께 제거되므로, 영속성이 필요한 데이터는 Volume이나 외부 저장소에 저장해야 하기 때문이다.
 
-# Docker 구성 요소
-
-### DockerFile
-
-### Docker Image
-
-### Docker Container
-
-### Docker 간단 명령어
-
-### Docker 멀티 스테이지 빌드
-
-# Docker Compose
-
 # Docker Container 생명주기
 
-# 보안
+단계 | 상태 | 진입 명령·원인 | 프로세스 상태 | Writable Layer | 다시 실행 가능 | 주요 특징
+-- | -- | -- | -- | -- | -- | --
+이미지 준비 | Image | docker pull, docker build | 없음 | 없음 | 해당 없음 | 컨테이너 생성의 기반이 되는 읽기 전용 레이어
+컨테이너 생성 | Created | docker create | PID 1 실행 전 | 생성됨 | docker start | 환경 변수, 네트워크, 볼륨, 실행 명령 등이 설정됨
+컨테이너 실행 | Running | docker start, docker run | PID 1 실행 중 | 유지·변경됨 | 실행 중 | PID 1이 살아 있는 동안 컨테이너도 실행 상태 유지
+일시 정지 | Paused | docker pause | 프로세스 실행만 정지 | 유지됨 | docker unpause | 메모리와 프로세스 상태를 유지한 채 CPU 실행 중단
+정상·비정상 종료 | Exited | docker stop, PID 1 종료, 오류, OOM Kill | 없음 | 유지됨 | docker start | 컨테이너는 남아 있으며 종료 코드와 로그 확인 가능
+재시작 중 | Restarting | Restart Policy에 따른 자동 재시작 | 종료와 실행 반복 | 유지됨 | 자동 재실행 | 애플리케이션이 계속 실패하면 재시작 루프 발생
+비정상 정리 상태 | Dead | Docker가 컨테이너 정리에 실패 | 일반적으로 없음 | 남아 있을 수 있음 | 상황에 따라 다름 | 파일 시스템이나 Docker Daemon 문제로 발생
+컨테이너 삭제 | Removed | docker rm, docker rm -f | 없음 | 삭제됨 | 불가능 | 다시 사용하려면 이미지에서 새 컨테이너를 생성해야 함
