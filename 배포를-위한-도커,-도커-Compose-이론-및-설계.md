@@ -165,7 +165,20 @@ Layer 2: apt 패키지 목록 추가 => Image Layer
 Layer 1: ubuntu:24.04 기본 파일 => Base Image Layer
 ```
 
+<img width="1198" height="1313" alt="image" src="https://github.com/user-attachments/assets/8e79fbaa-1942-406e-ae21-3ea14556786f" />
 
+즉, 위와 같이 Docker 파일 쓰기는 기존 이미지가 있었을 경우 Copy 이후 Copy된 파일에 씁니다.
+
+이러한 비효율을 해결하기 위해 Volume을 사용할 수 있습니다.
+
+Volume 사용을 고려할 시 고려해야할 점은 아래와 같습니다.
+
+기준 | 이유
+-- | --
+이미지 레이어에 이미 존재하는 파일인가? | 기존 이미지 파일을 처음 수정하면 Writable Layer로 copy-up이 발생하기 때문이다.
+기존 파일의 크기가 큰가? | 일부만 수정하더라도 최초 수정 시 파일 전체가 복사될 수 있어, 파일이 클수록 디스크 I/O와 지연이 커질 수 있기 때문이다.
+파일 생성·수정·삭제가 빈번한가? | 잦은 파일 작업은 OverlayFS의 경로 탐색, inode 변경, 디렉터리 메타데이터 갱신, 삭제 표시인 whiteout 처리 비용을 증가시키기 때문이다.
+컨테이너 삭제 후에도 보존해야 하는가? | Container Writable Layer는 컨테이너 삭제 시 함께 제거되므로, 영속성이 필요한 데이터는 Volume이나 외부 저장소에 저장해야 하기 때문이다.
 
 # Docker 구성 요소
 
