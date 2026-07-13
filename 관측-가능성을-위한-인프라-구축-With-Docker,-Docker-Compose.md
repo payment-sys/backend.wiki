@@ -45,3 +45,6 @@ OS·Kernel 로그 | OOM, 프로세스 종료, 디스크·네트워크 오류, �
 
 # 배포 방식
 
+# 참고자료
+
+Alloy를 사용한 Push 방식 : https://insight.infograb.net/blog/2025/11/12/promtail-eof-use-alloy/
