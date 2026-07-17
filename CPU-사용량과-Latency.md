@@ -44,3 +44,11 @@ NEW 상태를 통해, PCB나, PID 등을 할당하는 준비 단계와 함께 �
 
 CPU가 처리해야 하는 작업들을 분류해보자면 아래와 같습니다.
 
+<img width="1216" height="1294" alt="image" src="https://github.com/user-attachments/assets/5e9c4fae-f87e-4881-b81b-5cf1fc563ded" />
+
+# 자발적 컨텍스트 스위칭과 비자발적 컨텍스트 스위칭
+
+
+
+# CPU 사용률과 CPU 포화의 차이 With Run Queue
+
