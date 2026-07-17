@@ -16,6 +16,8 @@
 
 <a href=https://github.com/payment-sys/backend/wiki/CPU-%EC%82%AC%EC%9A%A9%EB%9F%89%EA%B3%BC-Latency> 8. CPU 사용량과 Latency [이론] </a>
 
+<a href=> 9. Tomcat Worker 갯수에 따른 동기식 결제 시스템의 한계 </a>
+
 <a href=https://github.com/payment-sys/backend/wiki/DB-Isolation%E2%80%90%EB%9D%BD-%EB%A9%94%EC%BB%A4%EB%8B%88%EC%A6%98.-%EA%B7%B8%EB%A6%AC%EA%B3%A0-%EC%84%B1%EB%8A%A5-%EC%9D%B4%EC%8A%88> 9. ACID 중 Isolation과 성능 이슈 [이론]
 
 <a href="https://github.com/payment-sys/backend/wiki/v1%E2%80%90%EB%AC%B8%EC%A0%9C%ED%95%B4%EA%B2%B0:-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%8B%A4%ED%8C%A8%EC%99%80-%EB%9D%BD-%EA%B2%BD%ED%95%A9"> 10. Unique Index와 낙관락을 통한 동시성 제어 개선 </a>
