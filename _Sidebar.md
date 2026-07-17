@@ -18,7 +18,7 @@
 
 <a href=https://github.com/payment-sys/backend/wiki/Tomcat-Worker-%EA%B0%AF%EC%88%98%EC%97%90-%EB%94%B0%EB%A5%B8-%EB%8F%99%EA%B8%B0-%EA%B2%B0%EC%A0%9C-%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%9D%98-%ED%95%9C%EA%B3%84> 9. Tomcat Worker 갯수에 따른 동기식 결제 시스템의 한계 [실전] </a>
 
-<a href=> 10. 가상 쓰레드 [이론]
+<a href=https://github.com/payment-sys/backend/wiki/%EA%B0%80%EC%83%81-%EC%93%B0%EB%A0%88%EB%93%9C%EB%9E%80%3F> 10. 가상 쓰레드 [이론]
 
 <a href="https://github.com/payment-sys/backend/wiki/V2%E2%80%90%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98:-%EA%B0%80%EC%83%81-%EC%93%B0%EB%A0%88%EB%93%9C-%EB%8F%84%EC%9E%85%EA%B3%BC-%EB%B3%91%EB%AA%A9-%EC%9D%B4%EB%8F%99"> 12. 아키텍처: 가상 쓰레드 도입, HikariCP 병목 </a>
 
