@@ -112,7 +112,7 @@ PG 호출 시간이 약 1초
 
 즉, 동기식 구조에서는 긴 외부 API 대기 시간을 감당하기 위해 Worker 수를 늘려야 하지만, Worker 수가 증가할수록 외부 API 호출 전후의 순간적인 CPU 경쟁과 스케줄링 비용이 커질 수 있습니다.
 
-# 문제 해결
+# 문제 해결 방향
 
 <img width="596" height="393" alt="image" src="https://github.com/user-attachments/assets/86f1ca61-7833-42f1-80ce-15579cffe474" />
 
