@@ -34,6 +34,8 @@ NEW 상태를 통해, PCB나, PID 등을 할당하는 준비 단계와 함께 �
 
 이를 CPU의 병목이라 부릅니다.
 
+<img width="700" height="500" alt="image" src="https://github.com/user-attachments/assets/ffed48fc-65f9-4145-8cf9-affafddfec58" />
+
 # CPU 멀티 코어
 
 이러한 병목을 해결하기 위해, CPU는 실제로 가상화가 아니라, 물리적으로 병렬 처리를 시작합니다.
