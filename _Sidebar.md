@@ -22,11 +22,9 @@
 
 <a href=https://github.com/payment-sys/backend/wiki/CompletableFuture%EC%97%90-%EB%8C%80%ED%95%B4> 11. CompletableFuture [이론] </a>
 
-<a href="https://github.com/payment-sys/backend/wiki/V2%E2%80%90%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98:-%EA%B0%80%EC%83%81-%EC%93%B0%EB%A0%88%EB%93%9C-%EB%8F%84%EC%9E%85%EA%B3%BC-%EB%B3%91%EB%AA%A9-%EC%9D%B4%EB%8F%99"> 12. 가상 쓰레드 도입과 CPU 병목 개선 </a>
+<a href="https://github.com/payment-sys/backend/wiki/V2%E2%80%90%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98:-%EA%B0%80%EC%83%81-%EC%93%B0%EB%A0%88%EB%93%9C-%EB%8F%84%EC%9E%85%EA%B3%BC-%EB%B3%91%EB%AA%A9-%EC%9D%B4%EB%8F%99"> 12. 가상 쓰레드 도입과 CPU 병목 개선[실전] </a>
 
 <a href=https://github.com/payment-sys/backend/wiki/DB-Isolation%E2%80%90%EB%9D%BD-%EB%A9%94%EC%BB%A4%EB%8B%88%EC%A6%98.-%EA%B7%B8%EB%A6%AC%EA%B3%A0-%EC%84%B1%EB%8A%A5-%EC%9D%B4%EC%8A%88> 13. ACID 중 Isolation과 성능 이슈 [이론]
-
-
 
 <a href="https://github.com/payment-sys/backend/wiki/v1%E2%80%90%EB%AC%B8%EC%A0%9C%ED%95%B4%EA%B2%B0:-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%8B%A4%ED%8C%A8%EC%99%80-%EB%9D%BD-%EA%B2%BD%ED%95%A9"> 10. Unique Index와 낙관락을 통한 동시성 제어 개선 </a>
 
