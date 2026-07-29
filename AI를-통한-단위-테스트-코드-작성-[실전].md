@@ -53,6 +53,14 @@ then : 테스트 결과를 검증하는 단계
 
 3. 외부 API는 철저히 Mocking 이용
 
+# 문서로써의 테스트 코드
+
+1. 테스트 코드 @DisplayName은 구현 위주보다는 동작 위주로 서술한다.
+```
+DisplayName: tossPaymentClient가 2XX성공 응답 반환 시 translator.translate()를 호출한다.
+DisplayName: 토스 승인 성공 응답 시 결제 승인 성공 결과로 변환하는 동작을 수행한다.
+```
+
 # AI 테스트 코드 작성에 대한 테스트 계획
 
 ### 1. 시나리오 충족률
