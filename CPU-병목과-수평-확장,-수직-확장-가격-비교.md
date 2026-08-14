@@ -1,0 +1,1 @@
+cpu load-average 크게 증가
