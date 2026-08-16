@@ -34,6 +34,8 @@
 
 <a href=https://github.com/payment-sys/backend/wiki/%EC%A3%BC%EB%AC%B8-%EC%83%9D%EC%84%B1-%EC%A4%91-hot-row-%EB%9D%BD-%EA%B2%BD%ED%95%A9%EC%9C%BC%EB%A1%9C-%EC%9D%B8%ED%95%9C-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B02-%E2%80%90-%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98-%EB%B6%84%EB%A6%AC%EC%99%80-%EB%B3%B4%EC%83%81> 17. hot record 집중 재고 차감 락 경합으로 인한 문제 해결기2 - 트랜잭션 분리를 통한 커넥션 경합 감소
 
+<a href=https://github.com/payment-sys/backend/wiki/CPU-%EB%B3%91%EB%AA%A9-%ED%99%95%EC%9D%B8%EA%B3%BC-%EC%88%98%EC%A7%81-%ED%99%95%EC%9E%A5-vs-%EC%88%98%ED%8F%89-%ED%99%95%EC%9E%A5-%EA%B0%80%EA%B2%A9-%EB%B9%84%EA%B5%90> 18. CPU 자원 병목 확인과 수직 vs 수평 확장 가격 비교[이론]
+
 <a href="https://github.com/payment-sys/backend/wiki/v1%E2%80%90%EB%AC%B8%EC%A0%9C%ED%95%B4%EA%B2%B0:-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%8B%A4%ED%8C%A8%EC%99%80-%EB%9D%BD-%EA%B2%BD%ED%95%A9"> 10. Unique Index와 낙관락을 통한 동시성 제어 개선 </a>
 
 <a href="https://github.com/payment-sys/backend/wiki/%EA%B4%80%EC%B8%A1-%EA%B0%80%EB%8A%A5%EC%84%B1-%EC%B2%B4%EA%B3%84%ED%99%94"> 2. 관측가능성: 관측 가능성 문서화1(전체적인 틀) </a>
