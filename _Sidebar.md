@@ -32,7 +32,7 @@
 
 <a href=https://github.com/payment-sys/backend/wiki/%EC%A3%BC%EB%AC%B8-%EC%83%9D%EC%84%B1-%EC%A4%91-hot-row-%EB%9D%BD-%EA%B2%BD%ED%95%A9%EC%9C%BC%EB%A1%9C-%EC%9D%B8%ED%95%9C-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B01-%E2%80%90-%EC%BA%90%EC%8B%B1%EC%9D%84-%ED%86%B5%ED%95%9C-%ED%95%B4%EA%B2%B0-%EC%8B%9C%EB%8F%84> 16.hot record 집중 재고 차감 락 경합으로 인한 문제 해결기1 - 캐싱을 통한 문제 해결 시도
 
-
+<a href=https://github.com/payment-sys/backend/wiki/%EC%A3%BC%EB%AC%B8-%EC%83%9D%EC%84%B1-%EC%A4%91-hot-row-%EB%9D%BD-%EA%B2%BD%ED%95%A9%EC%9C%BC%EB%A1%9C-%EC%9D%B8%ED%95%9C-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B02-%E2%80%90-%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98-%EB%B6%84%EB%A6%AC%EC%99%80-%EB%B3%B4%EC%83%81> 17. hot record 집중 재고 차감 락 경합으로 인한 문제 해결기2 - 트랜잭션 분리를 통한 커넥션 경합 감소
 
 <a href="https://github.com/payment-sys/backend/wiki/v1%E2%80%90%EB%AC%B8%EC%A0%9C%ED%95%B4%EA%B2%B0:-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%8B%A4%ED%8C%A8%EC%99%80-%EB%9D%BD-%EA%B2%BD%ED%95%A9"> 10. Unique Index와 낙관락을 통한 동시성 제어 개선 </a>
 
