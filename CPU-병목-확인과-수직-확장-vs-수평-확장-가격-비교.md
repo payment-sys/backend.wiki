@@ -18,3 +18,9 @@ Memory PSI | 거의 0% | 약 0.1~0.3%
 
 # 문제 분석
 
+async-profiler를 통해 CPU Time을 추적한 결과는 아래와 같습니다.
+
+<img width="738" height="500" alt="{40D251C1-BC45-45B2-99D1-F6B6CDC572BA}" src="https://github.com/user-attachments/assets/26476d84-e9eb-413c-8274-46f94b4b61e1" />
+
+<img width="540" height="29" alt="{CC8F9082-3393-4911-B1C9-E9DAA25C9894}" src="https://github.com/user-attachments/assets/d3726743-61cf-44bf-87d9-135e9c424e1c" />
+
