@@ -24,3 +24,15 @@ async-profiler를 통해 CPU Time을 추적한 결과는 아래와 같습니다.
 
 <img width="540" height="29" alt="{CC8F9082-3393-4911-B1C9-E9DAA25C9894}" src="https://github.com/user-attachments/assets/d3726743-61cf-44bf-87d9-135e9c424e1c" />
 
+현재, HttpClient를 사용한 외부 API 호출에서 여러 Worker Thread가 생성된 것을 볼 수 있습니다.(나누어진 여러 칸)
+
+<img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/c2acf88c-5b2e-40fa-bd2e-278c7c3362e3" />
+
+위의 그림과 같이 가상 쓰레드로 요청 검증 후 HttpClient 내부 NIO Worker Thread로 작업이 디스패치되며, 이후 완료 이벤트를 통해 Virtual Thread가 재개됩니다.
+
+이 `NIO Worker Thread로 디스패치`되어, HttpClient의 역직렬화 등 플랫폼 쓰레드로 수행된다는 뜻입니다.
+
+즉, 외부 API 호출 및 대기, 콜백 처리를 기존 Virtual Thread로 계속해서 처리하는 것이 낫다고 판단하였습니다.
+
+
+
