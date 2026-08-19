@@ -34,5 +34,7 @@ async-profiler를 통해 CPU Time을 추적한 결과는 아래와 같습니다.
 
 즉, 외부 API 호출 및 대기, 콜백 처리를 기존 Virtual Thread로 계속해서 처리하는 것이 낫다고 판단하였습니다.
 
+# 결과 확인
+
 
 
