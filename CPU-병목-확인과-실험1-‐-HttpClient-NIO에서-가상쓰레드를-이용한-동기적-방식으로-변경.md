@@ -36,5 +36,8 @@ async-profiler를 통해 CPU Time을 추적한 결과는 아래와 같습니다.
 
 # 결과 확인
 
+<img width="1885" height="516" alt="{C3656E2F-6354-4F63-AE8C-59F8C440B019}" src="https://github.com/user-attachments/assets/920a9f38-a734-4b06-a58b-196dcc11acf4" />
+
+동기식으로 바꾼 후 Async-Profiler를 통한 Profile에서 HttpClient를 위한 쓰레드 생성이 사라짐을 볼 수 있었습니다.
 
 
