@@ -36,8 +36,25 @@ async-profiler를 통해 CPU Time을 추적한 결과는 아래와 같습니다.
 
 # 결과 확인
 
-<img width="1885" height="516" alt="{C3656E2F-6354-4F63-AE8C-59F8C440B019}" src="https://github.com/user-attachments/assets/920a9f38-a734-4b06-a58b-196dcc11acf4" />
+<img width="900" height="250" alt="{C3656E2F-6354-4F63-AE8C-59F8C440B019}" src="https://github.com/user-attachments/assets/920a9f38-a734-4b06-a58b-196dcc11acf4" />
 
-동기식으로 바꾼 후 Async-Profiler를 통한 Profile에서 HttpClient를 위한 쓰레드 생성이 사라짐을 볼 수 있었습니다.
+동기식으로 바꾼 후 Async-Profiler를 통한 Profile에서 HttpClient를 위한 쓰레드 생성이 사라짐을 볼 수 있었습니다.(나누어진 여러 칸이 사라짐)
 
+아래는 HttpClient 방식에 따른 비교 지표입니다.
+
+|지표|NIO 방식|동기식(가상 쓰레드) 방식|
+|--|---|----|
+|p95|1.18초|1.17초|
+|p99|1.429초|1.369초|
+|CPU Load Average|최대 5.54 최소 3.95|최대 3.78 최소 1.48|
+|평균 CPU PSI(15s)|약 40%|약 22%|
+|평균 Context Switch|19649|15504|
+
+즉, 현재 구조에서는 NIO 실행 모델의 플랫폼 스레드 스케줄링 비용보다, 가상 스레드에서 동기식 호출을 유지하는 방식이 훨씬 효율적이었슴을 볼 수 있었습니다.
+
+<img width="934" height="373" alt="{FEA5487E-0858-414A-A88F-11ACAFDC0BBC}" src="https://github.com/user-attachments/assets/585f09bd-4468-460c-ae06-555b601e9373" />
+
+위를 아래와 같이 바꿈으로 CPU 효율을 높일 수 있었습니다.
+
+<img width="959" height="195" alt="{9A7DA1B4-5C44-4A5B-8CF1-F6F48F67B3FF}" src="https://github.com/user-attachments/assets/c6b768b3-3979-4bec-adb1-c3828065001f" />
 
