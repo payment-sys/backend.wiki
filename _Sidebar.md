@@ -36,7 +36,7 @@
 
 <a href=https://github.com/payment-sys/backend/wiki/CPU-%EB%B3%91%EB%AA%A9-%ED%99%95%EC%9D%B8%EA%B3%BC-%EC%8B%A4%ED%97%98-%E2%80%90-HttpClient-NIO%EC%97%90%EC%84%9C-%EA%B0%80%EC%83%81%EC%93%B0%EB%A0%88%EB%93%9C%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EB%8F%99%EA%B8%B0%EC%A0%81-%EB%B0%A9%EC%8B%9D%EC%9C%BC%EB%A1%9C-%EB%B3%80%EA%B2%BD> 18. CPU 자원 병목 확인과 가상 쓰레드 동기식 HttpClient 변경 해결[실전]
 
-<a href=https://github.com/payment-sys/backend/wiki/useLocalSessionState> 19. DB 세션의 상태를 로컬에 저장하여 불필요한 Network I/O 줄이기(useLocalSessionState 설정)
+<a href=https://github.com/payment-sys/backend/wiki/%EC%BB%A4%EB%84%A5%EC%85%98-%EC%84%A4%EC%A0%95> 19. DB 세션의 상태를 로컬에 저장하여 불필요한 Network I/O 줄이기(useLocalSessionState 설정)
 
 <a href="https://github.com/payment-sys/backend/wiki/v1%E2%80%90%EB%AC%B8%EC%A0%9C%ED%95%B4%EA%B2%B0:-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%8B%A4%ED%8C%A8%EC%99%80-%EB%9D%BD-%EA%B2%BD%ED%95%A9"> 10. Unique Index와 낙관락을 통한 동시성 제어 개선 </a>
 
