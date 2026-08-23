@@ -42,11 +42,18 @@ reserve()는 DB 쿼리 자체보다, 재고 차감의 원자성을 보장하기 
 
 reserve()는 현재 아래와 같이 수행됩니다.
 
-<img width="1194" height="118" alt="{B7F25483-D195-44BB-8F57-6995F10B9949}" src="https://github.com/user-attachments/assets/d7379ac2-30d6-4d06-bbda-6fb4f8dba87b" />
+<img width="1194" height="118" alt="image" src="https://github.com/user-attachments/assets/a8516ee4-ae83-4e6e-8ea9-5eed1b23ecb1" />
 
 즉, 캐시의 상품 재고를 원자적으로 차감하기 위해서는 read-write를 락으로 묶는 것이 불가피한 상황입니다.
 
 하지만, 락 내부에서 하는 것들이 많습니다.
 
-이 플로우를 아래와 같이 분류할 수 있습니다.
+즉, 현재 재고 차감에서는 SSoT가 지켜지지 않고, 불필요한 로직이 많이 있었습니다.
 
+# 문제 해결
+
+### 1. SSoT 정하기
+
+현재, 캐시는 DB에서 분할 정복을 통해 재고를 가져옵니다. 이는, 후에 Redis 전환 시 가용성을 위해 설계한 방식입니다.
+
+하지만, 
