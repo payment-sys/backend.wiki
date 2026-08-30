@@ -38,6 +38,8 @@
 
 <a href=https://github.com/payment-sys/backend/wiki/%EC%BB%A4%EB%84%A5%EC%85%98-%EC%84%A4%EC%A0%95> 19. DB 세션의 상태를 로컬에 저장하여 불필요한 Network I/O 줄이기(useLocalSessionState 설정)
 
+<a href=https://github.com/payment-sys/backend/wiki/%EB%A1%9C%EC%BB%AC-%EB%B2%84%ED%8D%BC---%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98-%EB%B6%84%EB%A6%AC%EB%A5%BC-%ED%86%B5%ED%95%9C-HikariCP-%EB%B3%91%EB%AA%A9-%ED%95%B4%EA%B2%B0> 20. 로컬 버퍼를 통한 HikariCP 병목 해결 </a>
+
 <a href="https://github.com/payment-sys/backend/wiki/v1%E2%80%90%EB%AC%B8%EC%A0%9C%ED%95%B4%EA%B2%B0:-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%8B%A4%ED%8C%A8%EC%99%80-%EB%9D%BD-%EA%B2%BD%ED%95%A9"> 10. Unique Index와 낙관락을 통한 동시성 제어 개선 </a>
 
 <a href="https://github.com/payment-sys/backend/wiki/%EA%B4%80%EC%B8%A1-%EA%B0%80%EB%8A%A5%EC%84%B1-%EC%B2%B4%EA%B3%84%ED%99%94"> 2. 관측가능성: 관측 가능성 문서화1(전체적인 틀) </a>
