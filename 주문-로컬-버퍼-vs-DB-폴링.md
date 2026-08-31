@@ -26,4 +26,14 @@
 
 때문에, 발행 시 DB에 해당 이벤트를 저장하고 소비 시 소비 완료를 저장하도록 했습니다.
 
+<img width="800" height="450" alt="image" src="https://github.com/user-attachments/assets/7966f8a9-8380-4850-b870-9cd9b3765a91" />
 
+# 메시지 발행은 해결 소비는?
+
+이벤트의 소비 저장 시 해당 Payload는 더 이상 재사용될 수 없습니다.
+
+즉, 소비 여부를 로컬 버퍼에서 이벤트를 꺼내는 것으로 확정할 시 아래와 같은 문제점이 생길 수 있었습니다.
+
+<img width="883" height="183" alt="{BB81A6C7-2B80-4210-8420-338B9CDB5794}" src="https://github.com/user-attachments/assets/88800fab-ddcd-476f-8cd1-f3ba9aada0ce" />
+
+때문에, 비즈니스 로직 완료 후 소비 확정을 해야했습니다.
