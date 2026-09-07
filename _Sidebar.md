@@ -42,6 +42,8 @@
 
 <a href=https://github.com/payment-sys/backend/wiki/%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%84%9C%EB%B2%84-%EB%94%94%EC%8A%A4%ED%81%AC-%EC%9A%A9%EB%9F%89-%EB%B6%80%EC%A1%B1-%EB%AC%B8%EC%A0%9C-Rotation%EC%9C%BC%EB%A1%9C-%ED%95%B4%EA%B2%B0> 21. 모니터링 서버 디스트 부족 해결 </a>
 
+<a href=https://github.com/payment-sys/backend/wiki/%EC%88%98%ED%8F%89-%ED%99%95%EC%9E%A5%EC%9D%84-%ED%86%B5%ED%95%9C-MAX-Latency-%EC%95%88%EC%A0%95%ED%99%94> 22. 수평 확장으로 MAX Latency 안정화 </a>
+
 <a href="https://github.com/payment-sys/backend/wiki/v1%E2%80%90%EB%AC%B8%EC%A0%9C%ED%95%B4%EA%B2%B0:-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%8B%A4%ED%8C%A8%EC%99%80-%EB%9D%BD-%EA%B2%BD%ED%95%A9"> 10. Unique Index와 낙관락을 통한 동시성 제어 개선 </a>
 
 <a href="https://github.com/payment-sys/backend/wiki/%EA%B4%80%EC%B8%A1-%EA%B0%80%EB%8A%A5%EC%84%B1-%EC%B2%B4%EA%B3%84%ED%99%94"> 2. 관측가능성: 관측 가능성 문서화1(전체적인 틀) </a>
