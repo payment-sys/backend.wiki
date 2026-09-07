@@ -38,13 +38,15 @@
 
 <a href=https://github.com/payment-sys/backend/wiki/%EC%BB%A4%EB%84%A5%EC%85%98-%EC%84%A4%EC%A0%95> 19. DB 세션의 상태를 로컬에 저장하여 불필요한 Network I/O 줄이기(useLocalSessionState 설정)
 
-<a href=https://github.com/payment-sys/backend/wiki/%EB%A1%9C%EC%BB%AC-%EB%B2%84%ED%8D%BC---%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98-%EB%B6%84%EB%A6%AC%EB%A5%BC-%ED%86%B5%ED%95%9C-HikariCP-%EB%B3%91%EB%AA%A9-%ED%95%B4%EA%B2%B0> 20. 로컬 버퍼를 통한 HikariCP 병목 해결 </a>
+<a href=https://github.com/payment-sys/backend/wiki/%EB%A1%9C%EC%BB%AC-%EB%B2%84%ED%8D%BC---%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98-%EB%B6%84%EB%A6%AC%EB%A5%BC-%ED%86%B5%ED%95%9C-HikariCP-%EB%B3%91%EB%AA%A9-%ED%95%B4%EA%B2%B0> 20. 로컬 버퍼를 통한 HikariCP 병목 해결[실전] </a>
 
-<a href=https://github.com/payment-sys/backend/wiki/%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%84%9C%EB%B2%84-%EB%94%94%EC%8A%A4%ED%81%AC-%EC%9A%A9%EB%9F%89-%EB%B6%80%EC%A1%B1-%EB%AC%B8%EC%A0%9C-Rotation%EC%9C%BC%EB%A1%9C-%ED%95%B4%EA%B2%B0> 21. 모니터링 서버 디스트 부족 해결 </a>
+<a href=https://github.com/payment-sys/backend/wiki/%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%84%9C%EB%B2%84-%EB%94%94%EC%8A%A4%ED%81%AC-%EC%9A%A9%EB%9F%89-%EB%B6%80%EC%A1%B1-%EB%AC%B8%EC%A0%9C-Rotation%EC%9C%BC%EB%A1%9C-%ED%95%B4%EA%B2%B0> 21. 모니터링 서버 디스크 부족 해결[실전] </a>
 
-<a href=https://github.com/payment-sys/backend/wiki/%EC%88%98%ED%8F%89-%ED%99%95%EC%9E%A5%EC%9D%84-%ED%86%B5%ED%95%9C-MAX-Latency-%EC%95%88%EC%A0%95%ED%99%94> 22. 수평 확장으로 MAX Latency 안정화 </a>
+<a href=https://github.com/payment-sys/backend/wiki/%EC%88%98%ED%8F%89-%ED%99%95%EC%9E%A5%EC%9D%84-%ED%86%B5%ED%95%9C-MAX-Latency-%EC%95%88%EC%A0%95%ED%99%94> 22. 수평 확장으로 MAX Latency 안정화[실전] </a>
 
-<a href=https://github.com/payment-sys/backend/wiki/%EC%88%98%ED%8F%89%ED%99%95%EC%9E%A5%EC%9C%BC%EB%A1%9C-%EC%9D%B8%ED%95%9C,-PENDING-Payment-%EC%A4%91%EB%B3%B5-%EC%83%9D%EC%84%B1-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0> 23. 수평 확장으로 인한 Payment 중복 생성 해결 </a>
+<a href=https://github.com/payment-sys/backend/wiki/%EC%88%98%ED%8F%89%ED%99%95%EC%9E%A5%EC%9C%BC%EB%A1%9C-%EC%9D%B8%ED%95%9C,-PENDING-Payment-%EC%A4%91%EB%B3%B5-%EC%83%9D%EC%84%B1-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0> 23. 수평 확장으로 인한 Payment 중복 생성 해결[실전] </a>
+
+<a href=https://github.com/payment-sys/backend/wiki/%EB%8B%A4%EC%A4%91-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EB%B0%B0%ED%8F%AC%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95%5B%EC%9D%B4%EB%A1%A0%5D> 24. 다중 인스턴스 배포하는 방법[이론] </a>
 
 <a href=https://github.com/payment-sys/backend/wiki/health%EC%97%90-%EB%8C%80%ED%95%9C-%EC%A1%B0%EA%B1%B4%EA%B3%BC-health-%EC%97%94%EB%93%9C%ED%8F%AC%EC%9D%B8%ED%8A%B8-%EC%BB%A4%EC%8A%A4%ED%85%80> 25. ALB health의 조건과 health 엔드포인트 커스텀 </a>
 
