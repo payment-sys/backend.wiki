@@ -44,7 +44,7 @@
 
 <a href=https://github.com/payment-sys/backend/wiki/%EC%88%98%ED%8F%89-%ED%99%95%EC%9E%A5%EC%9D%84-%ED%86%B5%ED%95%9C-MAX-Latency-%EC%95%88%EC%A0%95%ED%99%94> 22. 수평 확장으로 MAX Latency 안정화[실전] </a>
 
-<a href=https://github.com/payment-sys/backend/wiki/%EC%88%98%ED%8F%89%ED%99%95%EC%9E%A5%EC%9C%BC%EB%A1%9C-%EC%9D%B8%ED%95%9C,-PENDING-Payment-%EC%A4%91%EB%B3%B5-%EC%83%9D%EC%84%B1-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0> 23. 수평 확장으로 인한 Payment 중복 생성 해결[실전] </a>
+<a href=https://github.com/payment-sys/backend/wiki/%EC%88%98%ED%8F%89%ED%99%95%EC%9E%A5%EC%9C%BC%EB%A1%9C-%EC%9D%B8%ED%95%9C,-PENDING-Payment-%EC%A4%91%EB%B3%B5-%EC%83%9D%EC%84%B1-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0-With-ShedLock> 23. 수평 확장으로 인한 Payment 중복 생성 해결 With ShedLock[실전] </a>
 
 <a href=https://github.com/payment-sys/backend/wiki/%EB%8B%A4%EC%A4%91-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EB%B0%B0%ED%8F%AC%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95%5B%EC%9D%B4%EB%A1%A0%5D> 24. 다중 인스턴스 배포하는 방법[이론] </a>
 
