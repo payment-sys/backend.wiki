@@ -46,7 +46,7 @@
 
 <a href=https://github.com/payment-sys/backend/wiki/%EC%88%98%ED%8F%89%ED%99%95%EC%9E%A5%EC%9C%BC%EB%A1%9C-%EC%9D%B8%ED%95%9C,-PENDING-Payment-%EC%A4%91%EB%B3%B5-%EC%83%9D%EC%84%B1-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0-With-ShedLock> 23. 수평 확장으로 인한 Payment 중복 생성 해결 With ShedLock[실전] </a>
 
-<a href=https://github.com/payment-sys/backend/wiki/ShedLock%EC%9D%98-%ED%95%9C%EA%B3%84%EC%99%80-%EB%A9%B1%EB%93%B1-%EC%84%A4%EA%B3%84> 24. ShedLock의 한계와 멱등 설계[실전]
+<a href=https://github.com/payment-sys/backend/wiki/ShedLock%EC%9D%98-%ED%95%9C%EA%B3%84%EC%99%80-DB-Queue,-Exactly%E2%80%90Once%EC%9D%98-%EC%9E%A5%EC%A0%90> 24. ShedLock의 한계와 DB Queue Exactly-Once[이론]
 
 <a href=https://github.com/payment-sys/backend/wiki/%EB%8B%A4%EC%A4%91-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EB%B0%B0%ED%8F%AC%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95%5B%EC%9D%B4%EB%A1%A0%5D> 25. 다중 인스턴스 배포하는 방법[이론] </a>
 
