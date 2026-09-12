@@ -185,7 +185,3 @@ OSIV는 @Transaction 이후에도 지연 로딩을 이용할 수 있게 하기 �
 위와 같은 방식으로 20RPS 테스트에서는 에러율 42%->0%로 개선할 수 있었습니다.
 
 <img width="399" height="206" alt="image" src="https://github.com/user-attachments/assets/7fe663aa-7b53-4a5b-b5a2-618e67ffb768" />
-
-하지만, 목표인 200RPS에서 2초 이상의 p99가 나타나며, 다시 테스트를 실패하게 됩니다.
-
-<img width="399" height="206" alt="image" src="https://github.com/user-attachments/assets/1e619931-f73d-424f-b78c-129534c1d964" />
