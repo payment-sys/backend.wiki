@@ -90,7 +90,7 @@
 4. `톰캣 워커 쓰레드가 늦게 반환`됐기 때문에, `작업 대기 큐가 쌓였`다.
 5. `작업 대기 큐 포화`됐기 때문에, `reject 예외`가 났다.
 
-결론적으로 HikariCP 커넥션 점유 시간 증가로 인한 작업 대기 큐 포화 예외였습니다.
+> 결론적으로 HikariCP 커넥션 점유 시간 증가로 인한 작업 대기 큐 포화 예외였습니다.
 
 # 영향 범위 확인
 
@@ -180,3 +180,6 @@ OSIV는 @Transaction 이후에도 지연 로딩을 이용할 수 있게 하기 �
 
 결론적으로, OSIV는 현재 필요하지 않는 기능이기 때문에, Session을 @Transaction 메서드 내부에서만 살려두는 방식으로 OSIV 설정을 비활성화 시켜주었습니다.
 
+<img width="453" height="172" alt="image" src="https://github.com/user-attachments/assets/5a836a8d-6da2-4bb4-9800-d1bd9619d0e7" />
+
+에러율
