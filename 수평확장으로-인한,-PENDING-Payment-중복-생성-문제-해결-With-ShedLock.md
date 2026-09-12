@@ -71,5 +71,21 @@ DB에 ShedLock 테이블을 준비한 후 Event Batch 처리를 동시에 한 �
 
 <img width="452" height="276" alt="{F97BC26B-BC4B-422E-8678-40D8981A7D7C}" src="https://github.com/user-attachments/assets/1bf9fd9a-d6e7-4415-bb17-df5003849abd" />
 
-error 0%로 문제를 해결할 수 있었습니다.
+| 구분 | 지표 | 값 |
+|---|---:|---:|
+| 주문 생성 API | 평균 응답시간 | 27.7 ms |
+| | p95 | 39.4 ms |
+|  | p99 | 63.8 ms |
+| 결제 승인 API | 평균 응답시간 | 1041.3 ms |
+|| p95 | 1056.4 ms |
+| | p99 | 1089.3 ms |
+|| 최대 응답시간 | 1585.9 ms |
 
+| 서버 | Endpoint | Error Rate |
+|---|---|---:|
+| payment-spring-1 | POST /orders | 0% |
+| payment-spring-1 | POST /payments/approvals | 0% |
+| payment-spring-2 | POST /orders | 0% |
+| payment-spring-2 | POST /payments/approvals | 0% |
+| payment-spring-3 | POST /orders | 0% |
+| payment-spring-3 | POST /payments/approvals | 0% |
