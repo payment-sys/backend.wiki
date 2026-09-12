@@ -89,3 +89,5 @@ DB에 ShedLock 테이블을 준비한 후 Event Batch 처리를 동시에 한 �
 | payment-spring-2 | POST /payments/approvals | 0% |
 | payment-spring-3 | POST /orders | 0% |
 | payment-spring-3 | POST /payments/approvals | 0% |
+
+위와 같이 Error율 40% -> 0%로 개선하였습니다.
