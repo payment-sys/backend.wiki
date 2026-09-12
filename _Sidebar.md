@@ -22,7 +22,7 @@
 
 <a href=https://github.com/payment-sys/backend/wiki/CompletableFuture%EC%97%90-%EB%8C%80%ED%95%B4> 11. CompletableFuture [이론] </a>
 
-<a href="https://github.com/payment-sys/backend/wiki/V2%E2%80%90%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98:-%EA%B0%80%EC%83%81-%EC%93%B0%EB%A0%88%EB%93%9C-%EB%8F%84%EC%9E%85%EA%B3%BC-%EB%B3%91%EB%AA%A9-%EC%9D%B4%EB%8F%99"> 12. 가상 쓰레드 도입과 CPU 병목 개선[실전] </a>
+<a href=https://github.com/payment-sys/backend/wiki/%EA%B0%80%EC%83%81-%EC%93%B0%EB%A0%88%EB%93%9C-%EB%8F%84%EC%9E%85%EC%9C%BC%EB%A1%9C-%EC%9D%B8%ED%95%9C-CPU-%EB%B6%80%ED%95%98-%EA%B0%9C%EC%84%A0> 12. 가상 쓰레드 도입과 CPU 병목 개선[실전] </a>
 
 <a href=https://github.com/payment-sys/backend/wiki/%EA%B2%B0%EC%A0%9C-%EB%8F%84%EB%A9%94%EC%9D%B8-3%EA%B0%80%EC%A7%80> 13. SSoT, 멱등성, 상태 [이론] </a>
 
