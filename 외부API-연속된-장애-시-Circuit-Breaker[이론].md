@@ -49,4 +49,90 @@ OPEN 이후 일부만 요청을 보내 잘 작동하는지 시험하는 상태�
 5. HALF-OPEN 전환 특정 시간
 6. 시험 요청 허용 갯수
 
-#
+# Circuit Breaker 적용
+
+```
+implementation 'io.github.resilience4j:resilience4j-circuitbreaker:2.3.0'
+```
+
+의존성 추가 후
+
+```
+    circuit-breaker:
+      sliding-window-size: 50  //슬라이딩 윈도우 50개를 관찰
+      minimum-number-of-calls: 20  //20개 이상 쌓였을 때부터 에러율 관측
+      failure-rate-threshold: 50  //50%로 25개 이상이 슬라이딩 윈도우에 에러면 OPEN
+      slow-call-rate-threshold: 70
+      slow-call-duration-ms: 1500  //1.5초 이상 걸린 요청이 70% 이상일 시 OPEN
+      wait-duration-in-open-state-ms: 10000  //OPEN 10초 후 HALF-OPEN
+      permitted-number-of-calls-in-half-open-state: 5  //HALF-OPEN 시 5개의 요청
+```
+
+서킷 브레이커 설정 변수를 yml에 세팅합니다.
+
+```
+    circuit-breaker:
+      sliding-window-size: 50
+      minimum-number-of-calls: 20
+      failure-rate-threshold: 50
+      slow-call-rate-threshold: 70
+      slow-call-duration-ms: 1500
+      wait-duration-in-open-state-ms: 10000
+      permitted-number-of-calls-in-half-open-state: 5
+```
+
+circuit-breaker config를 생성합니다.
+
+```
+    @Bean
+    public CircuitBreaker tossPaymentConfirmCircuitBreaker(TossPaymentCircuitBreakerProperties properties) {
+        CircuitBreakerConfig config = CircuitBreakerConfig.custom()
+                .slidingWindowType(CircuitBreakerConfig.SlidingWindowType.COUNT_BASED)
+                .slidingWindowSize(properties.slidingWindowSize())
+                .minimumNumberOfCalls(properties.minimumNumberOfCalls())
+                .failureRateThreshold(properties.failureRateThreshold())
+                .slowCallRateThreshold(properties.slowCallRateThreshold())
+                .slowCallDurationThreshold(Duration.ofMillis(properties.slowCallDurationMs()))
+                .waitDurationInOpenState(Duration.ofMillis(properties.waitDurationInOpenStateMs()))
+                .permittedNumberOfCallsInHalfOpenState(properties.permittedNumberOfCallsInHalfOpenState())
+                .recordException(this::shouldRecordException)
+                .recordResult(this::shouldRecordResult)
+                .build();
+
+        CircuitBreaker circuitBreaker = CircuitBreaker.of(CIRCUIT_BREAKER_NAME, config);
+        circuitBreaker.getEventPublisher()
+                .onStateTransition(event -> log.warn("toss payment circuit breaker 상태 변경. 현 상태 = {}",
+                        event.getStateTransition()))
+                .onCallNotPermitted(event -> log.warn("toss payment circuit breaker로 호출 실패. state = {}",
+                        circuitBreaker.getState()));
+
+        return circuitBreaker;
+    }
+
+    //슬라이딩 윈도우에서 에러로 볼 예외를 정의
+    private boolean shouldRecordException(Throwable throwable) {
+        return throwable instanceof ResourceAccessException || throwable instanceof RuntimeException;
+    }
+
+    //응답 결과를 보고 에러로 볼 예외를 정의
+    private boolean shouldRecordResult(Object result) {
+        if (!(result instanceof PaymentConfirmRes)) return false;
+        if (result instanceof TossPaymentConfirmErrorRes errorRes) {
+            Integer statusCode = errorRes.httpStatusCode();
+            return statusCode != null && (statusCode == 429 || statusCode >= 500);
+        }
+        return false;
+    }
+```
+
+적용 할 부분에 적용합니다.
+
+```
+Supplier<PaymentConfirmRes> approveSupplier = CircuitBreaker.decorateSupplier(
+        tossPaymentConfirmCircuitBreaker,
+        () -> exchangeApprove(paymentPayload)
+);
+```
+
+데코레이터 패턴으로 호출해야 하는 함수를 감싼 후 수행합니다.
+
