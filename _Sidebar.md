@@ -56,7 +56,7 @@
 
 <a href=https://github.com/payment-sys/backend/wiki/%EC%99%B8%EB%B6%80API-%EC%97%B0%EC%86%8D%EB%90%9C-%EC%9E%A5%EC%95%A0-%EC%8B%9C-Circuit-Breaker%5B%EC%9D%B4%EB%A1%A0%5D> 28. circuit breaker[이론]
 
-<a href=https://github.com/payment-sys/backend/wiki/%EC%99%B8%EB%B6%80-API-%EC%A7%80%EC%97%B0%EC%9C%BC%EB%A1%9C-%EC%9D%B8%ED%95%9C-EXPIRED-%EB%8C%80%EB%9F%89-%EB%B0%9C%EC%83%9D%EA%B3%BC-Circuit-Breaker-%EB%8F%84%EC%9E%85%EA%B3%BC-%EC%A3%BC%EB%AC%B8-%EA%B2%B0%EC%A0%9C-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B2%A9%EB%A6%AC%EB%A1%9C-%ED%95%B4%EA%B2%B0> 29. 주문, 결제 만료 관리
+<a href=https://github.com/payment-sys/backend/wiki/%EC%99%B8%EB%B6%80-API-%EC%A7%80%EC%97%B0%EC%9C%BC%EB%A1%9C-%EC%9D%B8%ED%95%9C-EXPIRED-%EB%8C%80%EB%9F%89-%EB%B0%9C%EC%83%9D%EA%B3%BC-Circuit-Breaker-%EB%8F%84%EC%9E%85%EA%B3%BC-%EC%A3%BC%EB%AC%B8-%EA%B2%B0%EC%A0%9C-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B2%A9%EB%A6%AC%EB%A1%9C-%ED%95%B4%EA%B2%B0> 29. 억울한 사용자 문제 상태 추가로 해결
 
 
 
