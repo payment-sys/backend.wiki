@@ -135,4 +135,3 @@ Supplier<PaymentConfirmRes> approveSupplier = CircuitBreaker.decorateSupplier(
 ```
 
 데코레이터 패턴으로 호출해야 하는 함수를 감싼 후 수행합니다.
-
