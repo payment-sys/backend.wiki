@@ -178,7 +178,11 @@ OSIV는 @Transaction 이후에도 지연 로딩을 이용할 수 있게 하기 �
 
 # 결론
 
-결론적으로, OSIV는 현재 필요하지 않는 기능이기 때문에, Session을 @Transaction 메서드 내부에서만 살려두는 방식으로 OSIV 설정을 비활성화 시켜주었습니다.
+결론적으로, OSIV는 지연 로딩을 통해 VIEW에서 자유롭게 엔티티를 조회할 수 있게 하는 기능입니다.
+
+하지만, 현재는 REST API 방식으로, 엔티티 조회 후 원치 않는 영속성 동작(지연 로딩 등)을 방지하기 위해 DTO 변환을 해주고 있습니다.
+
+때문에, Session을 @Transaction 메서드 내부에서만 살려두는 방식으로 OSIV 설정을 비활성화 시켜주었습니다.
 
 <img width="453" height="172" alt="image" src="https://github.com/user-attachments/assets/5a836a8d-6da2-4bb4-9800-d1bd9619d0e7" />
 
