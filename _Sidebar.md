@@ -82,7 +82,9 @@
 
 <h3> 네트워크
 
-<a href="https://github.com/payment-sys/backend/wiki/%EC%9D%91%EB%8B%B5%EC%9D%98-%EA%B2%BD%EB%A1%9C"> 5. 응답의 경로 </a>
+<a href="https://github.com/payment-sys/backend/wiki/%EC%9D%91%EB%8B%B5%EC%9D%98-%EA%B2%BD%EB%A1%9C"> 응답의 경로 </a>
+
+<a href=https://github.com/payment-sys/backend/wiki/%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%EC%9D%98-%ED%9D%90%EB%A6%84-%EC%B4%9D%EC%A0%95%EB%A6%AC> 네트워크 7계층 총 정리 </a>
 
 <h3> DB
 
