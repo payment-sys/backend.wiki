@@ -75,3 +75,21 @@ DB Queue를 이용했을 때는 위의 모든 로직들을 직접 구현해야 �
 즉, 코드가 비대 해지고, 복잡해질 수 있었습니다.
 
 이러한 문제점을 해결하기 위해 MQ를 도입하고자 하였습니다.
+
+# MQ 도입
+
+### 1. 파티션 범위 상품 처리로 특정 재고 lock 경합 제거
+
+<img width="1360" height="407" alt="image" src="https://github.com/user-attachments/assets/d1d90b90-6a97-473a-9f6f-084ec686e949" />
+
+### 2. 재고 차감 완료 이벤트를 주문 단위로 변경함으로 주문 도메인 DB 쓰기 부하 줄이기
+
+<img width="808" height="157" alt="image" src="https://github.com/user-attachments/assets/7d886411-7951-46a3-9a73-c17531720d08" />
+
+위와 같은 방식은 100개의 재고가 차감 성공 시 주문 도메인으로 100개의 재고 차감 성공 이벤트를 보내줘야했습니다.
+
+이렇게 되면, DB 부하가 증가할 수 있었습니다.
+
+때문에, 상품 도메인에 이벤트 
+
+<img width="1036" height="3923" alt="mermaid-diagram (5)" src="https://github.com/user-attachments/assets/68da3e69-4405-4cfe-9b76-16e54db7351e" />
