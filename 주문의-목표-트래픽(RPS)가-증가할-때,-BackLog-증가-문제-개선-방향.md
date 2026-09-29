@@ -92,4 +92,4 @@ DB Queue를 이용했을 때는 위의 모든 로직들을 직접 구현해야 �
 
 때문에, 상품 도메인에 이벤트 
 
-<img width="1036" height="3923" alt="mermaid-diagram (5)" src="https://github.com/user-attachments/assets/68da3e69-4405-4cfe-9b76-16e54db7351e" />
+<img width="726" height="818" alt="image" src="https://github.com/user-attachments/assets/4de4cc50-d99d-4ffe-992e-b3bbddea8631" />
