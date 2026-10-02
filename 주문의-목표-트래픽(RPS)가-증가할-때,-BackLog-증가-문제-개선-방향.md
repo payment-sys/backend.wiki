@@ -93,3 +93,13 @@ DB Queue를 이용했을 때는 위의 모든 로직들을 직접 구현해야 �
 때문에, 상품 도메인에 이벤트 
 
 <img width="726" height="818" alt="image" src="https://github.com/user-attachments/assets/4de4cc50-d99d-4ffe-992e-b3bbddea8631" />
+
+# 결론
+
+기존 단일 DB 구조에서는 주문, 상품, 결제 부하가 하나의 확장 단위에 묶여 있어 트래픽 증가 시 수직 확장에 의존해야 했다.
+특히 재고 차감은 productId 단위 락 경합이 핵심인데, 이 부하가 주문/결제 처리에도 영향을 줄 수 있었다.
+
+이를 개선하기 위해 주문과 상품의 트랜잭션 경계를 Kafka 이벤트로 분리하고,
+재고 차감은 productId, 결과 집계는 orderCode를 기준으로 처리하도록 설계했다.
+이로써 동일 상품/동일 주문에 필요한 순서는 보장하면서도 서로 다른 상품/주문은 병렬 처리할 수 있게 되었고,
+향후 order DB는 orderCode/orderId 기준, product DB는 productId 기준으로 수평 확장할 수 있는 구조를 마련했다.
