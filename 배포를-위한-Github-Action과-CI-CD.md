@@ -36,3 +36,104 @@
 7. 조회한 값을 환경 변수로 주입한 뒤, GHCR에서 Docker 이미지를 pull하고 컨테이너를 실행한다.
 
 <img width="1086" height="1348" alt="image" src="https://github.com/user-attachments/assets/9aa3a92d-1f5f-4c08-a76f-5e8b29cdd594" />
+
+# CICD 스크립트
+
+### 1. CI: github action 트리거
+
+```yml
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:  #수동 버튼 생성
+```
+
+github action 트리거를 설정한다.
+
+1. main 브랜치에 push 되면 github action을 수행한다. 
+2. main 브랜치에 PR이 생성/업데이트되면 실행한다.
+
+### 2. permissions
+
+```yml
+permissions:
+  contents: read
+  packages: write
+```
+
+1. 레포지토리의 코드를 읽을 수 있음
+2. Github Packges(GHCR 등)에 패키지나 Docker Image를 Push할 수 있음
+
+### 3. jobs: build-and-push:
+
+```yml
+runs-on: ubuntu-latest
+```
+
+github action을 수행할 배포 수행 서버를 정함
+
+```yml
+name:  #job 이름
+id:    #다른 step에서 참조할 식별자
+uses:  #Github Actions의 라이브러리(?)
+run:   #직접 shell 명령 실행
+with:  #uses 에 넘기는 옵션
+```
+
+```yml
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      # 배포 가능한 코드인지 먼저 테스트와 커버리지 기준으로 검증한다.
+      - name: Run tests
+        run: ./gradlew --no-daemon test jacocoTestCoverageVerification
+
+      # 테스트를 통과한 애플리케이션 JAR를 생성한다.
+      - name: Build bootJar
+        run: ./gradlew --no-daemon bootJar
+
+      # GHCR 로그인, Main Push 일 때만 CD가 진행되기 때문에 그때만 진행
+      - name: Log in to GHCR
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # metadata 생성
+      - name: Extract image metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/payment-backend
+          tags: |
+            type=raw,value=sha-${{ github.sha }}
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
+
+      # 이미지 빌드. main push 일 때만 ghcr push 진행
+      - name: Build Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+```
