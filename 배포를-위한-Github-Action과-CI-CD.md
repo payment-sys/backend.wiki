@@ -23,7 +23,7 @@
 4. GitHub Actions에서 git secret의 환경 변수를 모아, `.env`를 생성한다.
 4. GitHub Actions는 EC2에 접속하여 배포 스크립트를 수행한다.
 
-<img width="1086" height="1448" alt="image" src="https://github.com/user-attachments/assets/1c5689c2-05ff-456f-afde-4806b4a7fea8" />
+<img width="1086" height="1348" alt="image" src="https://github.com/user-attachments/assets/1c5689c2-05ff-456f-afde-4806b4a7fea8" />
 
 # SSM Paramter Store나 env 서버를 통한 배포
 
@@ -35,4 +35,4 @@
 6. EC2의 배포 스크립트는 IAM Role을 이용해 SSM Parameter Store에서 환경 변수 값을 조회한다.  
 7. 조회한 값을 환경 변수로 주입한 뒤, GHCR에서 Docker 이미지를 pull하고 컨테이너를 실행한다.
 
-<img width="1086" height="1448" alt="image" src="https://github.com/user-attachments/assets/9aa3a92d-1f5f-4c08-a76f-5e8b29cdd594" />
+<img width="1086" height="1348" alt="image" src="https://github.com/user-attachments/assets/9aa3a92d-1f5f-4c08-a76f-5e8b29cdd594" />
