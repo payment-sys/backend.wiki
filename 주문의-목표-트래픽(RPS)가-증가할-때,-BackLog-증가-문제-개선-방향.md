@@ -197,3 +197,7 @@ DB Queue를 이용했을 때는 위의 모든 로직들을 직접 구현해야 �
 - 우측 하단: 주문/결제 p95 latency 비교 그래프
 - 하단: 핵심 인사이트 3줄
 디자인은 깔끔한 기술 블로그/포트폴리오 스타일로, 흰 배경, 짙은 회색 텍스트, 파란색/초록색 포인트 컬러를 사용해줘.
+
+<img width="861" height="843" alt="image" src="https://github.com/user-attachments/assets/9416c742-5af5-495f-afb0-a3ae291a0d03" />
+
+batch 너무 잘게 쪼개져, DB 부하 증가
