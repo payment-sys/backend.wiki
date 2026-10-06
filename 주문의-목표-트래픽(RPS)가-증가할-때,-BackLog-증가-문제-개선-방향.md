@@ -223,3 +223,33 @@ batch 너무 잘게 쪼개져, DB 부하 증가
 | 100 | 27ms | 37ms | 170ms | 368ms | 1,039ms | 1,067ms | 1,179ms | 1,386ms |
 | 200 | 34ms | 55ms | 261ms | 1,197ms | 1,059ms | 1,120ms | 1,511ms | 2,819ms |
 | 300 | 71ms | 217ms | 617ms | 1,572ms | 1,122ms | 1,392ms | 2,122ms | 3,090ms |
+
+
+DB XLarge, kafka
+
+| 구간        | 항목              | 값        |
+|-------------|-------------------|-----------|
+| 측정        | order attempted   | 54,000    |
+| 측정        | order success     | 54,000    |
+| 측정        | order failure     | 0         |
+| 측정        | order failure rate| 0%        |
+| 측정        | payment attempted | 54,000    |
+| 측정        | payment success   | 54,000    |
+| 측정        | payment failure   | 0         |
+| 측정        | payment failure rate | 0%     |
+| 측정        | abortReason       | null      |
+| 측정 latency| order avg         | 26.63ms   |
+| 측정 latency| order p95         | 38.16ms   |
+| 측정 latency| order p99         | 113.03ms  |
+| 측정 latency| order max         | 488.26ms  |
+| 측정 latency| payment avg       | 1043.28ms |
+| 측정 latency| payment p95       | 1077.12ms |
+| 측정 latency| payment p99       | 1213.68ms |
+| 측정 latency| payment max       | 1529.64ms |
+| 워밍업      | order attempted   | 18,000    |
+| 워밍업      | order success     | 18,000    |
+| 워밍업      | order failure     | 0         |
+| 워밍업      | payment attempted | 18,000    |
+| 워밍업      | payment success   | 17,877    |
+| 워밍업      | payment failure   | 123       |
+| 워밍업      | payment failure rate | 0.68%  |
