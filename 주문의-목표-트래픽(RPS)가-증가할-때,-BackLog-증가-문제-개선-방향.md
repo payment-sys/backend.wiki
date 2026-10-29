@@ -94,162 +94,16 @@ DB Queue를 이용했을 때는 위의 모든 로직들을 직접 구현해야 �
 
 <img width="726" height="818" alt="image" src="https://github.com/user-attachments/assets/4de4cc50-d99d-4ffe-992e-b3bbddea8631" />
 
-# 결론
+# 결과
 
-기존 단일 DB 구조에서는 주문, 상품, 결제 부하가 하나의 확장 단위에 묶여 있어 트래픽 증가 시 수직 확장에 의존해야 했다.
-특히 재고 차감은 productId 단위 락 경합이 핵심인데, 이 부하가 주문/결제 처리에도 영향을 줄 수 있었다.
+Order-Payment Server 1개 + Product Server 1개
 
-이를 개선하기 위해 주문과 상품의 트랜잭션 경계를 Kafka 이벤트로 분리하고,
-재고 차감은 productId, 결과 집계는 orderCode를 기준으로 처리하도록 설계했다.
-이로써 동일 상품/동일 주문에 필요한 순서는 보장하면서도 서로 다른 상품/주문은 병렬 처리할 수 있게 되었고,
-향후 order DB는 orderCode/orderId 기준, product DB는 productId 기준으로 수평 확장할 수 있는 구조를 마련했다.
+<img width="335" height="240" alt="image" src="https://github.com/user-attachments/assets/33765394-76aa-4dbe-9b6c-340e4b04202b" />
 
-<img width="1767" height="324" alt="image" src="https://github.com/user-attachments/assets/74299fe6-19fd-47fa-9609-421db1225a04" />
+Order-Payment Server CPU 사용률이 97.8%까지 오르며, 이로 인한 HikariCP 병목 및 에러 발생
 
-<img width="1138" height="219" alt="image" src="https://github.com/user-attachments/assets/811e1f86-f3b0-4153-ba53-fec6847f2b07" />
+<img width="786" height="64" alt="image" src="https://github.com/user-attachments/assets/8d8b2636-5590-466d-b18b-494ced070516" />
 
-아래 부하 테스트 결과를 기반으로 포트폴리오에 넣을 수 있는 비교 표와 그래프를 만들어줘.
-
-목적:
-- Kafka 기반 비동기 주문/재고/결제 파이프라인에서
-- 주문당 상품 수와 결제 대기 시간이 결제 성공률에 어떤 영향을 주는지 보여주고 싶다.
-- 포트폴리오용이므로 한눈에 비교 가능하고, 기술 면접에서 설명하기 쉬운 형태였으면 한다.
-
-테스트 조건:
-1. 주문 300 RPS 수행
-2. 주문 성공건에 대해 일정 시간 대기 후 결제 300 RPS 수행
-3. 상품 데이터는 test-products.csv 기반
-4. 비교 시나리오:
-   - A: 주문당 상품 4개, 결제 대기 2초
-   - B: 주문당 상품 4개, 결제 대기 10초
-   - C: 주문당 상품 1개, 결제 대기 2초
-
-테스트 결과:
-
-시나리오 A: 주문당 상품 4개, 결제 대기 2초
-- 주문 요청 수: 302
-- 주문 성공: 294
-- 주문 실패: 8
-- 주문 성공률: 97.35%
-- 주문 avg latency: 1197.81ms
-- 주문 p95 latency: 2024.86ms
-- 주문 p99 latency: 2249.43ms
-- 결제 요청 수: 294
-- 결제 성공: 47
-- 결제 실패: 247
-- 결제 성공률: 15.99%
-- 결제 실패 원인: Payment READY 생성 전 결제 요청으로 인한 404
-- 결제 avg latency: 789.68ms
-- 결제 p95 latency: 2533.25ms
-- 결제 p99 latency: 2712.88ms
-
-시나리오 B: 주문당 상품 4개, 결제 대기 10초
-- 주문 요청 수: 302
-- 주문 성공: 302
-- 주문 실패: 0
-- 주문 성공률: 100%
-- 주문 avg latency: 178.50ms
-- 주문 p95 latency: 323.56ms
-- 주문 p99 latency: 377.82ms
-- 결제 요청 수: 302
-- 결제 성공: 302
-- 결제 실패: 0
-- 결제 성공률: 100%
-- 결제 avg latency: 1212.12ms
-- 결제 p95 latency: 1609.29ms
-- 결제 p99 latency: 1683.29ms
-
-시나리오 C: 주문당 상품 1개, 결제 대기 2초
-- 주문 요청 수: 1206
-- 주문 성공: 1206
-- 주문 실패: 0
-- 주문 성공률: 100%
-- 주문 avg latency: 73.62ms
-- 주문 p95 latency: 153.19ms
-- 주문 p99 latency: 221.44ms
-- 결제 요청 수: 1206
-- 결제 성공: 1206
-- 결제 실패: 0
-- 결제 성공률: 100%
-- 결제 avg latency: 1100.33ms
-- 결제 p95 latency: 1232.06ms
-- 결제 p99 latency: 1358.82ms
-
-원하는 산출물:
-1. 포트폴리오에 넣을 요약 표
-2. 결제 성공률 비교 막대그래프
-3. 주문/결제 p95 latency 비교 그래프
-4. 결과 해석 문장 3~5개
-5. 기술적 인사이트:
-   - 주문당 상품 수가 늘어나면 item 단위 result fan-in이 필요해져 Payment READY 생성이 늦어진다.
-   - 4개 상품 주문은 2초 대기에서 결제 성공률이 낮았지만, 10초 대기에서는 100% 성공했다.
-   - 1개 상품 주문은 2초 대기에서도 100% 성공했다.
-   - 병목은 단순 주문 처리량이 아니라 주문당 상품 수에 따른 비동기 완료 대기 시간이다.
-
-그래프는 Mermaid, Markdown 표, 또는 Python matplotlib 코드 중 포트폴리오에 가장 적합한 형태로 만들어줘.
-톤은 개발자 포트폴리오용으로 간결하고 전문적으로 작성해줘.
-
-위 데이터를 기반으로 개발자 포트폴리오용 성능 테스트 인포그래픽을 만들어줘.
-구성은 다음과 같이 해줘:
-- 제목: Kafka 기반 주문-결제 비동기 파이프라인 성능 비교
-- 좌측: 세 시나리오 비교 표
-- 우측 상단: 결제 성공률 막대그래프
-- 우측 하단: 주문/결제 p95 latency 비교 그래프
-- 하단: 핵심 인사이트 3줄
-디자인은 깔끔한 기술 블로그/포트폴리오 스타일로, 흰 배경, 짙은 회색 텍스트, 파란색/초록색 포인트 컬러를 사용해줘.
-
-<img width="861" height="843" alt="image" src="https://github.com/user-attachments/assets/9416c742-5af5-495f-afb0-a3ae291a0d03" />
-
-batch 너무 잘게 쪼개져, DB 부하 증가
-
-| RPS | 주문 성공/전체 | 주문 실패율 | 결제 성공/전체 | 결제 실패율 | 본테스트 전체 실패 | 주문 p99 | 결제 p99 | 결과 |
-|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 100 | 18,000 / 18,000 | 0% | 18,000 / 18,000 | 0% | 0 | 170ms | 1,179ms | 통과 |
-| 200 | 35,994 / 36,000 | 0.0167% | 35,938 / 35,994 | 0.1556% | 62 | 261ms | 1,511ms | 통과 |
-| 300 | 53,948 / 54,000 | 0.0963% | 53,747 / 53,948 | 0.3726% | 253 | 617ms | 2,122ms | 통과 |
-
-### 상세 실패 분포
-
-| RPS | 주문 실패 | 결제 실패 |
-|---:|---|---|
-| 100 | 없음 | 없음 |
-| 200 | 500: 6건 | 500: 56건 |
-| 300 | 500: 51건, 502: 1건 | 500: 192건, 404: 9건 |
-
-### Latency 요약
-
-| RPS | 주문 avg | 주문 p95 | 주문 p99 | 주문 max | 결제 avg | 결제 p95 | 결제 p99 | 결제 max |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 100 | 27ms | 37ms | 170ms | 368ms | 1,039ms | 1,067ms | 1,179ms | 1,386ms |
-| 200 | 34ms | 55ms | 261ms | 1,197ms | 1,059ms | 1,120ms | 1,511ms | 2,819ms |
-| 300 | 71ms | 217ms | 617ms | 1,572ms | 1,122ms | 1,392ms | 2,122ms | 3,090ms |
+Order-Payment Server 2개 + Product Server 1개
 
 
-DB XLarge, kafka
-
-| 구간        | 항목              | 값        |
-|-------------|-------------------|-----------|
-| 측정        | order attempted   | 54,000    |
-| 측정        | order success     | 54,000    |
-| 측정        | order failure     | 0         |
-| 측정        | order failure rate| 0%        |
-| 측정        | payment attempted | 54,000    |
-| 측정        | payment success   | 54,000    |
-| 측정        | payment failure   | 0         |
-| 측정        | payment failure rate | 0%     |
-| 측정        | abortReason       | null      |
-| 측정 latency| order avg         | 26.63ms   |
-| 측정 latency| order p95         | 38.16ms   |
-| 측정 latency| order p99         | 113.03ms  |
-| 측정 latency| order max         | 488.26ms  |
-| 측정 latency| payment avg       | 1043.28ms |
-| 측정 latency| payment p95       | 1077.12ms |
-| 측정 latency| payment p99       | 1213.68ms |
-| 측정 latency| payment max       | 1529.64ms |
-| 워밍업      | order attempted   | 18,000    |
-| 워밍업      | order success     | 18,000    |
-| 워밍업      | order failure     | 0         |
-| 워밍업      | payment attempted | 18,000    |
-| 워밍업      | payment success   | 17,877    |
-| 워밍업      | payment failure   | 123       |
-| 워밍업      | payment failure rate | 0.68%  |
